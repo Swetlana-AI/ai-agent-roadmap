@@ -1,13 +1,26 @@
 # AI Agent Roadmap
 
-[**Open AI Agent Roadmap**](https://swetlana-ai.github.io/ai-agent-roadmap/) · [Swetlana’s Lab](https://swetlana-ai.github.io/)
+[**Open AI Agent Roadmap**](https://swetlana-ai.github.io/ai-agent-roadmap/) · [Swetlana AI](https://swetlanaai.com/) · [Swetlana’s Lab](https://swetlana-ai.github.io/)
 
-Answer five questions to plan an AI agent for your business. Compare tools for answering FAQs, capturing leads and handling WhatsApp conversations.
+An interactive, technology-agnostic decision tool for planning AI agents, AI workflows and conventional automation. Start from a use case and adjust eight architectural decisions. The recommendation engine is deterministic and runs locally in the browser.
 
-## Plan your first agent
+## Explore, compare, build
 
-Start with a task your customers repeat. Choose where the agent will meet them, identify what information it can use and decide when a person should take over. The final screen brings those choices together in a roadmap.
+- Eight use case presets: research, support, operations, documents, coding, personal assistance, computer use, creative production.
+- Six architectural patterns, from deterministic automation to multi-agent coordination.
+- Live architecture diagram, trade-offs, alternative paths and implementation route.
+- Data, permissions, interface, build style, hosting and priority recommendations.
+- Tailored implementation checklist, tools and official documentation links, cost drivers and safeguards.
+- Markdown export, shareable configuration links, print/PDF and local checklist progress.
+
+The tool is an educational design guide. Recommendations are qualitative, not benchmarks, and tool availability, compatibility, security policies and pricing should be verified before deployment.
 
 ## Run locally
 
-Download `index.html` and open it in a modern browser. No build step is required.
+Download and open `index.html`. No dependencies, build step, external fonts, API keys or backend required. Configuration and checklist progress are stored in the browser; share links contain the selected configuration only. No project data is uploaded by the planner.
+
+## Maintain
+
+Edit the structured `QUESTIONS`, `PRESETS`, `PATTERNS`, `DOCS` and recommendation/build functions in `index.html`. The app intentionally separates architecture from vendor examples. Official documentation references were reviewed in December 2026.
+
+MIT License.
