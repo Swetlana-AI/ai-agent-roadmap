@@ -1,1774 +1,508 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Agent Roadmap for Small Businesses | Swetlana AI</title>
-<meta name="description" content="Answer five questions to plan an AI agent for your business. Compare tools for answering FAQs, capturing leads and handling WhatsApp conversations.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Roadmap | Design your agent architecture</title>
+<meta name="description" content="Interactive AI agent architecture planner. Compare automation, AI workflows, RAG, tool-using agents, durable agents and multi-agent systems. Choose tools, deployment and safety controls, then export your build plan.">
 <link rel="canonical" href="https://swetlana-ai.github.io/ai-agent-roadmap/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Swetlana AI">
 <meta property="og:url" content="https://swetlana-ai.github.io/ai-agent-roadmap/">
-<meta property="og:title" content="AI Agent Roadmap for Small Businesses | Swetlana AI">
-<meta property="og:description" content="Answer five questions to plan an AI agent for your business. Compare tools for answering FAQs, capturing leads and handling WhatsApp conversations.">
+<meta property="og:title" content="AI Agent Roadmap | Design your agent architecture">
+<meta property="og:description" content="Find the simplest architecture that works for your AI project. Compare paths and export a practical build plan.">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Agent Roadmap","url":"https://swetlana-ai.github.io/ai-agent-roadmap/","description":"Answer five questions to plan an AI agent for your business. Compare tools for answering FAQs, capturing leads and handling WhatsApp conversations.","author":{"@type":"Person","name":"Swetlana AI","url":"https://swetlanaai.com/"}}</script>
-
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<!-- JSON-LD FAQ Schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is the main task an AI agent can handle for a small business?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The two most common tasks are answering FAQs (handling repeat questions about hours, pricing, policies, and shipping) and capturing leads (qualifying visitors, collecting contact details, and booking calls or demos). FAQ bots are built around knowledge retrieval, while lead-capture bots are built around form-filling and conditional flows."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Should I deploy my AI agent on my website or on WhatsApp?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Website widgets are the fastest no-code path to launch — tools like Chatbase or InsertChat let you deploy in an afternoon with a single script tag. WhatsApp requires an approved Business API provider like ManyChat or Wati to bridge your bot to the platform, with a 1–2 week onboarding window for Meta verification, but you meet customers in the app they already check every day."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I give my AI agent knowledge about my business?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "If you have a clean website, use scraping or URL import — most platforms crawl your domain automatically and re-sync when you update pages. For PDFs and documents, use vector uploads: drag and drop files and the platform handles embeddings and semantic search under the hood. If you have nothing documented yet, start with a Google Doc containing your top 20 FAQs before evaluating any tool."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What should happen when my AI agent cannot answer a question?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You need a human handoff, also called an escape hatch. Email handoffs are simple to set up but conversion decays fast while prospects wait for replies. A direct Calendly or Cal.com booking link is the single highest-converting handoff for small businesses — it turns a curious visitor into a scheduled call with zero delay and pre-qualifies the prospect by commitment."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which no-code tools are best for building an AI agent for a small business?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "For website widgets, Chatbase and InsertChat are the fastest no-code options with built-in content ingestion. For WhatsApp and social channels, ManyChat and Wati provide the API bridge plus a visual builder. For scheduling handoffs, Calendly or Cal.com embed cleanly. For lead routing, connect via Zapier or Make to push qualified leads into a CRM like HubSpot or Pipedrive, or into a Google Sheet."
-      }
-    }
-  ]
-}
-</script>
-
+<meta name="theme-color" content="#f3f5ef">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Agent Roadmap","url":"https://swetlana-ai.github.io/ai-agent-roadmap/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"An interactive architecture planner for AI agents, workflows and automation.","author":{"@type":"Person","name":"Swetlana AI","url":"https://swetlanaai.com/"}}</script>
 <style>
-  :root {
-    --bg-0: #0a0a14;
-    --bg-1: #12121f;
-    --bg-2: #1a1a2e;
-    --bg-3: #22223d;
-    --border-1: #2a2a45;
-    --border-2: #363657;
-
-    --text-hi: #f5f5fa;
-    --text-mid: #b8b8d4;
-    --text-lo: #7878a0;
-    --text-muted: #5a5a7a;
-
-    --violet: #a855f7;
-    --violet-glow: rgba(168, 85, 247, 0.4);
-    --pink: #ec4899;
-    --pink-glow: rgba(236, 72, 153, 0.4);
-    --cyan: #06b6d4;
-    --cyan-glow: rgba(6, 182, 212, 0.4);
-    --amber: #f59e0b;
-    --amber-glow: rgba(245, 158, 11, 0.4);
-    --emerald: #10b981;
-    --emerald-glow: rgba(16, 185, 129, 0.4);
-
-    --primary: #8b5cf6;
-    --primary-hover: #a78bfa;
-    --primary-glow: rgba(139, 92, 246, 0.5);
-
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 20px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg-0);
-    color: var(--text-hi);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    min-height: 100vh;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background:
-      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(168, 85, 247, 0.15), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 80% 10%, rgba(236, 72, 153, 0.12), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(6, 182, 212, 0.1), transparent 60%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .app { min-height: 100vh; display: flex; flex-direction: column; position: relative; z-index: 1; }
-
-  .header {
-    background: rgba(18, 18, 31, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-1);
-    padding: 18px 24px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-
-  .header-inner {
-    max-width: 900px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .brand { display: flex; align-items: center; gap: 12px; }
-
-  .brand-logo {
-    width: 38px; height: 38px;
-    background: linear-gradient(135deg, var(--violet), var(--pink));
-    border-radius: 11px;
-    display: flex; align-items: center; justify-content: center;
-    color: white;
-    box-shadow: 0 4px 20px var(--violet-glow), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-    flex-shrink: 0;
-  }
-
-  .brand-logo svg { width: 20px; height: 20px; }
-
-  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
-
-  .brand-title { font-weight: 700; font-size: 15px; color: var(--text-hi); letter-spacing: -0.01em; }
-
-  .brand-subtitle { font-size: 12px; color: var(--text-lo); font-weight: 500; }
-
-  .brand-subtitle a {
-    color: var(--pink);
-    text-decoration: none;
-    font-weight: 600;
-    transition: color 0.2s ease;
-  }
-
-  .brand-subtitle a:hover { color: var(--violet); }
-
-  .step-indicator {
-    font-size: 13px;
-    color: var(--text-lo);
-    font-weight: 500;
-    padding: 6px 12px;
-    background: var(--bg-2);
-    border: 1px solid var(--border-1);
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
-  .step-indicator strong {
-    background: linear-gradient(135deg, var(--violet), var(--pink));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-weight: 800;
-  }
-
-  .progress-wrap {
-    background: rgba(18, 18, 31, 0.5);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 20px 24px;
-    border-bottom: 1px solid var(--border-1);
-  }
-
-  .progress-inner { max-width: 900px; margin: 0 auto; }
-
-  .progress-track {
-    height: 6px;
-    background: var(--bg-2);
-    border-radius: 999px;
-    overflow: hidden;
-    position: relative;
-    border: 1px solid var(--border-1);
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--violet), var(--pink), var(--amber));
-    background-size: 200% 100%;
-    border-radius: 999px;
-    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    width: 20%;
-    box-shadow: 0 0 20px var(--violet-glow);
-    animation: shimmer 3s linear infinite;
-  }
-
-  @keyframes shimmer {
-    0% { background-position: 0% 0%; }
-    100% { background-position: 200% 0%; }
-  }
-
-  .progress-dots { display: flex; justify-content: space-between; margin-top: 16px; gap: 8px; }
-
-  .progress-dot {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    cursor: default;
-  }
-
-  .progress-dot-circle {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    background: var(--bg-2);
-    border: 2px solid var(--border-2);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-lo);
-    transition: all 0.3s ease;
-  }
-
-  .progress-dot[data-idx="1"].active .progress-dot-circle,
-  .progress-dot[data-idx="1"].completed .progress-dot-circle {
-    background: var(--violet); border-color: var(--violet); color: white;
-    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15), 0 0 20px var(--violet-glow);
-  }
-  .progress-dot[data-idx="2"].active .progress-dot-circle,
-  .progress-dot[data-idx="2"].completed .progress-dot-circle {
-    background: var(--pink); border-color: var(--pink); color: white;
-    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15), 0 0 20px var(--pink-glow);
-  }
-  .progress-dot[data-idx="3"].active .progress-dot-circle,
-  .progress-dot[data-idx="3"].completed .progress-dot-circle {
-    background: var(--cyan); border-color: var(--cyan); color: white;
-    box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15), 0 0 20px var(--cyan-glow);
-  }
-  .progress-dot[data-idx="4"].active .progress-dot-circle,
-  .progress-dot[data-idx="4"].completed .progress-dot-circle {
-    background: var(--amber); border-color: var(--amber); color: white;
-    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15), 0 0 20px var(--amber-glow);
-  }
-  .progress-dot[data-idx="5"].active .progress-dot-circle,
-  .progress-dot[data-idx="5"].completed .progress-dot-circle {
-    background: var(--emerald); border-color: var(--emerald); color: white;
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), 0 0 20px var(--emerald-glow);
-  }
-
-  .progress-dot-label {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--text-muted);
-    text-align: center;
-    line-height: 1.3;
-  }
-
-  .progress-dot.active .progress-dot-label,
-  .progress-dot.completed .progress-dot-label {
-    color: var(--text-mid);
-    font-weight: 600;
-  }
-
-  /* ===== Explainer ===== */
-  .explainer-wrap {
-    padding: 28px 24px 0;
-  }
-
-  .explainer-inner {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .explainer {
-    background: linear-gradient(145deg, rgba(168, 85, 247, 0.06), rgba(236, 72, 153, 0.04) 40%, rgba(6, 182, 212, 0.05));
-    border: 1px solid var(--border-1);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    position: relative;
-  }
-
-  .explainer::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--violet), var(--pink), var(--cyan), var(--amber), var(--emerald));
-    opacity: 0.7;
-  }
-
-  .explainer-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    width: 100%;
-    padding: 18px 22px;
-    background: transparent;
-    border: none;
-    color: inherit;
-    font-family: inherit;
-    cursor: pointer;
-    text-align: left;
-    transition: background 0.2s ease;
-  }
-
-  .explainer-toggle:hover {
-    background: rgba(255, 255, 255, 0.02);
-  }
-
-  .explainer-toggle-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .explainer-spark {
-    width: 34px; height: 34px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--cyan), var(--violet));
-    display: flex; align-items: center; justify-content: center;
-    color: white;
-    flex-shrink: 0;
-    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
-  }
-
-  .explainer-spark svg { width: 17px; height: 17px; }
-
-  .explainer-label {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.3;
-    min-width: 0;
-  }
-
-  .explainer-title {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--text-hi);
-    letter-spacing: -0.01em;
-  }
-
-  .explainer-hint {
-    font-size: 12.5px;
-    color: var(--text-lo);
-    font-weight: 500;
-  }
-
-  .explainer-chevron {
-    width: 20px; height: 20px;
-    color: var(--text-lo);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    flex-shrink: 0;
-  }
-
-  .explainer.open .explainer-chevron {
-    transform: rotate(180deg);
-  }
-
-  .explainer-body {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .explainer.open .explainer-body {
-    max-height: 1400px;
-  }
-
-  .explainer-content {
-    padding: 4px 22px 24px;
-    border-top: 1px solid var(--border-1);
-    margin-top: -1px;
-  }
-
-  .explainer-content > p:first-child {
-    padding-top: 20px;
-  }
-
-  .explainer-content p {
-    font-size: 14.5px;
-    color: var(--text-mid);
-    line-height: 1.7;
-    margin-bottom: 14px;
-  }
-
-  .explainer-content p strong {
-    color: var(--text-hi);
-    font-weight: 600;
-  }
-
-  .explainer-content p.lead {
-    font-size: 15.5px;
-    color: var(--text-hi);
-    margin-bottom: 22px;
-  }
-
-  .explainer-section-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin: 22px 0 14px;
-    color: var(--text-mid);
-  }
-
-  .explainer-section-title::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--violet), var(--pink));
-    box-shadow: 0 0 8px var(--violet-glow);
-  }
-
-  .mechanics {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-
-  .mechanic {
-    background: var(--bg-2);
-    border: 1px solid var(--border-1);
-    border-radius: var(--radius-md);
-    padding: 14px;
-    position: relative;
-    transition: all 0.2s ease;
-  }
-
-  .mechanic:hover {
-    border-color: var(--border-2);
-    transform: translateY(-2px);
-  }
-
-  .mechanic-num {
-    position: absolute;
-    top: 10px; right: 10px;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 10px;
-    font-weight: 800;
-    color: white;
-  }
-
-  .mechanic:nth-child(1) .mechanic-num { background: linear-gradient(135deg, var(--violet), #7c3aed); box-shadow: 0 2px 8px var(--violet-glow); }
-  .mechanic:nth-child(2) .mechanic-num { background: linear-gradient(135deg, var(--pink), #db2777); box-shadow: 0 2px 8px var(--pink-glow); }
-  .mechanic:nth-child(3) .mechanic-num { background: linear-gradient(135deg, var(--cyan), #0891b2); box-shadow: 0 2px 8px var(--cyan-glow); }
-  .mechanic:nth-child(4) .mechanic-num { background: linear-gradient(135deg, var(--amber), #d97706); box-shadow: 0 2px 8px var(--amber-glow); }
-
-  .mechanic-icon {
-    width: 28px; height: 28px;
-    border-radius: 8px;
-    background: var(--bg-3);
-    border: 1px solid var(--border-1);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 10px;
-  }
-
-  .mechanic-icon svg { width: 14px; height: 14px; }
-  .mechanic:nth-child(1) .mechanic-icon { color: #c084fc; }
-  .mechanic:nth-child(2) .mechanic-icon { color: #f472b6; }
-  .mechanic:nth-child(3) .mechanic-icon { color: #22d3ee; }
-  .mechanic:nth-child(4) .mechanic-icon { color: #fbbf24; }
-
-  .mechanic-name {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-hi);
-    margin-bottom: 4px;
-    line-height: 1.3;
-  }
-
-  .mechanic-desc {
-    font-size: 12px;
-    color: var(--text-lo);
-    line-height: 1.5;
-  }
-
-  .mechanics-flow {
-    font-size: 12.5px;
-    color: var(--text-lo);
-    font-style: italic;
-    margin-top: 14px;
-    padding: 10px 14px;
-    background: var(--bg-2);
-    border-left: 2px solid var(--cyan);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  }
-
-  .mechanics-flow strong { color: var(--cyan); font-style: normal; font-weight: 700; }
-
-  .main { flex: 1; padding: 40px 24px 60px; }
-
-  .container { max-width: 760px; margin: 0 auto; }
-
-  .step { display: none; animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-  .step.active { display: block; }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .step-header { margin-bottom: 32px; }
-
-  .step-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    border: 1px solid;
-  }
-
-  .step[data-step="1"] .step-badge { background: rgba(168, 85, 247, 0.12); color: #c084fc; border-color: rgba(168, 85, 247, 0.3); }
-  .step[data-step="2"] .step-badge { background: rgba(236, 72, 153, 0.12); color: #f472b6; border-color: rgba(236, 72, 153, 0.3); }
-  .step[data-step="3"] .step-badge { background: rgba(6, 182, 212, 0.12); color: #22d3ee; border-color: rgba(6, 182, 212, 0.3); }
-  .step[data-step="4"] .step-badge { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
-
-  .step-title {
-    font-size: 30px;
-    font-weight: 800;
-    color: var(--text-hi);
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-    margin-bottom: 10px;
-  }
-
-  .step-description {
-    font-size: 15px;
-    color: var(--text-mid);
-    max-width: 560px;
-  }
-
-  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-  .options.triple { grid-template-columns: 1fr 1fr 1fr; }
-
-  .option {
-    background: var(--bg-1);
-    border: 1px solid var(--border-1);
-    border-radius: var(--radius-lg);
-    padding: 22px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    text-align: left;
-    font-family: inherit;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    position: relative;
-    color: inherit;
-  }
-
-  .option:hover {
-    border-color: var(--border-2);
-    transform: translateY(-2px);
-    background: var(--bg-2);
-  }
-
-  .step[data-step="1"] .option:hover { border-color: rgba(168, 85, 247, 0.5); box-shadow: 0 8px 30px rgba(168, 85, 247, 0.15); }
-  .step[data-step="1"] .option.selected { border-color: var(--violet); background: rgba(168, 85, 247, 0.08); box-shadow: 0 0 0 1px var(--violet), 0 8px 30px rgba(168, 85, 247, 0.2); }
-  .step[data-step="1"] .option.selected .option-icon { background: linear-gradient(135deg, var(--violet), #7c3aed); color: white; border-color: transparent; }
-  .step[data-step="1"] .option.selected .option-check { background: var(--violet); }
-
-  .step[data-step="2"] .option:hover { border-color: rgba(236, 72, 153, 0.5); box-shadow: 0 8px 30px rgba(236, 72, 153, 0.15); }
-  .step[data-step="2"] .option.selected { border-color: var(--pink); background: rgba(236, 72, 153, 0.08); box-shadow: 0 0 0 1px var(--pink), 0 8px 30px rgba(236, 72, 153, 0.2); }
-  .step[data-step="2"] .option.selected .option-icon { background: linear-gradient(135deg, var(--pink), #db2777); color: white; border-color: transparent; }
-  .step[data-step="2"] .option.selected .option-check { background: var(--pink); }
-
-  .step[data-step="3"] .option:hover { border-color: rgba(6, 182, 212, 0.5); box-shadow: 0 8px 30px rgba(6, 182, 212, 0.15); }
-  .step[data-step="3"] .option.selected { border-color: var(--cyan); background: rgba(6, 182, 212, 0.08); box-shadow: 0 0 0 1px var(--cyan), 0 8px 30px rgba(6, 182, 212, 0.2); }
-  .step[data-step="3"] .option.selected .option-icon { background: linear-gradient(135deg, var(--cyan), #0891b2); color: white; border-color: transparent; }
-  .step[data-step="3"] .option.selected .option-check { background: var(--cyan); }
-
-  .step[data-step="4"] .option:hover { border-color: rgba(245, 158, 11, 0.5); box-shadow: 0 8px 30px rgba(245, 158, 11, 0.15); }
-  .step[data-step="4"] .option.selected { border-color: var(--amber); background: rgba(245, 158, 11, 0.08); box-shadow: 0 0 0 1px var(--amber), 0 8px 30px rgba(245, 158, 11, 0.2); }
-  .step[data-step="4"] .option.selected .option-icon { background: linear-gradient(135deg, var(--amber), #d97706); color: white; border-color: transparent; }
-  .step[data-step="4"] .option.selected .option-check { background: var(--amber); }
-
-  .option-icon {
-    width: 42px; height: 42px;
-    border-radius: 11px;
-    background: var(--bg-3);
-    border: 1px solid var(--border-1);
-    color: var(--text-mid);
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.2s ease;
-  }
-
-  .option-icon svg { width: 20px; height: 20px; }
-
-  .option-title { font-size: 16px; font-weight: 600; color: var(--text-hi); line-height: 1.3; }
-  .option-hint { font-size: 13px; color: var(--text-lo); line-height: 1.5; }
-
-  .option-check {
-    position: absolute;
-    top: 14px; right: 14px;
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    background: var(--primary);
-    color: white;
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0;
-    transform: scale(0.5);
-    transition: all 0.2s ease;
-  }
-
-  .option-check svg { width: 12px; height: 12px; }
-  .option.selected .option-check { opacity: 1; transform: scale(1); }
-
-  .analysis {
-    background: var(--bg-1);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    border: 1px solid var(--border-1);
-    opacity: 0;
-    max-height: 0;
-    overflow: hidden;
-    transition: opacity 0.4s ease, max-height 0.4s ease, padding 0.4s ease, margin 0.4s ease;
-    padding-top: 0;
-    padding-bottom: 0;
-    margin-bottom: 0;
-    border-width: 0;
-    position: relative;
-  }
-
-  .analysis::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius-lg);
-    padding: 1px;
-    background: linear-gradient(135deg, var(--violet), var(--pink), var(--cyan));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-  }
-
-  .analysis.visible {
-    opacity: 1;
-    max-height: 600px;
-    padding: 24px;
-    margin-bottom: 24px;
-    border-width: 1px;
-  }
-
-  .analysis.visible::before { opacity: 0.4; }
-
-  .analysis-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-
-  .analysis-icon {
-    width: 30px; height: 30px;
-    background: linear-gradient(135deg, var(--violet), var(--pink));
-    border-radius: 9px;
-    display: flex; align-items: center; justify-content: center;
-    color: white;
-    flex-shrink: 0;
-    box-shadow: 0 4px 16px var(--violet-glow);
-  }
-
-  .analysis-icon svg { width: 15px; height: 15px; }
-
-  .analysis-label {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    background: linear-gradient(135deg, var(--violet), var(--pink));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .analysis-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-hi);
-    margin-bottom: 10px;
-    letter-spacing: -0.01em;
-  }
-
-  .analysis-body { font-size: 14.5px; color: var(--text-mid); line-height: 1.7; }
-  .analysis-body strong { color: var(--text-hi); font-weight: 600; }
-
-  .analysis-body code {
-    background: var(--bg-3);
-    padding: 2px 8px;
-    border-radius: 5px;
-    font-size: 13px;
-    font-family: 'SF Mono', Monaco, Consolas, monospace;
-    color: var(--cyan);
-    font-weight: 500;
-    border: 1px solid var(--border-1);
-  }
-
-  .nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-top: 32px;
-  }
-
-  .btn {
-    font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 600;
-    padding: 12px 22px;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    border: none;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    letter-spacing: -0.005em;
-  }
-
-  .btn svg { width: 16px; height: 16px; }
-
-  .btn-primary {
-    background: linear-gradient(135deg, var(--violet), var(--pink));
-    color: white;
-    box-shadow: 0 4px 20px var(--violet-glow);
-    position: relative;
-  }
-
-  .btn-primary:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 30px var(--violet-glow);
-    filter: brightness(1.1);
-  }
-
-  .btn-primary:disabled {
-    background: var(--bg-3);
-    color: var(--text-muted);
-    cursor: not-allowed;
-    box-shadow: none;
-  }
-
-  .btn-secondary {
-    background: var(--bg-2);
-    color: var(--text-mid);
-    border: 1px solid var(--border-1);
-  }
-
-  .btn-secondary:hover:not(:disabled) {
-    border-color: var(--border-2);
-    background: var(--bg-3);
-    color: var(--text-hi);
-  }
-
-  .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
-
-  .summary-hero { text-align: center; margin-bottom: 32px; }
-
-  .summary-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    background: rgba(16, 185, 129, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-
-  .summary-badge svg { width: 14px; height: 14px; }
-
-  .summary-title {
-    font-size: 36px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin-bottom: 12px;
-    background: linear-gradient(135deg, #fff 10%, var(--violet) 50%, var(--pink) 90%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .summary-subtitle {
-    font-size: 16px;
-    color: var(--text-mid);
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
-  .summary-card {
-    background: var(--bg-1);
-    border-radius: var(--radius-xl);
-    padding: 32px;
-    border: 1px solid var(--border-1);
-    margin-bottom: 20px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .summary-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--violet), var(--pink), var(--cyan), var(--amber), var(--emerald));
-  }
-
-  .summary-section {
-    padding-bottom: 22px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid var(--border-1);
-  }
-
-  .summary-section:last-child {
-    padding-bottom: 0;
-    margin-bottom: 0;
-    border-bottom: none;
-  }
-
-  .summary-row { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
-  .summary-row:last-child { margin-bottom: 0; }
-
-  .summary-row-icon {
-    width: 36px; height: 36px;
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    color: white;
-  }
-
-  .summary-row-icon.c-violet { background: linear-gradient(135deg, var(--violet), #7c3aed); box-shadow: 0 4px 14px var(--violet-glow); }
-  .summary-row-icon.c-pink { background: linear-gradient(135deg, var(--pink), #db2777); box-shadow: 0 4px 14px var(--pink-glow); }
-  .summary-row-icon.c-cyan { background: linear-gradient(135deg, var(--cyan), #0891b2); box-shadow: 0 4px 14px var(--cyan-glow); }
-  .summary-row-icon.c-amber { background: linear-gradient(135deg, var(--amber), #d97706); box-shadow: 0 4px 14px var(--amber-glow); }
-
-  .summary-row-icon svg { width: 16px; height: 16px; }
-
-  .summary-row-content { flex: 1; min-width: 0; }
-
-  .summary-row-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 3px;
-  }
-
-  .summary-row-value {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-hi);
-    line-height: 1.4;
-  }
-
-  .summary-heading {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--text-hi);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .summary-heading-dot {
-    width: 8px; height: 8px;
-    background: linear-gradient(135deg, var(--violet), var(--pink));
-    border-radius: 50%;
-    box-shadow: 0 0 10px var(--violet-glow);
-  }
-
-  .tool-stack { display: flex; flex-direction: column; gap: 10px; }
-
-  .tool-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    background: var(--bg-2);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-1);
-    transition: all 0.2s ease;
-  }
-
-  .tool-item:hover { border-color: var(--border-2); background: var(--bg-3); }
-
-  .tool-item-icon {
-    width: 34px; height: 34px;
-    background: var(--bg-3);
-    border: 1px solid var(--border-1);
-    border-radius: 9px;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--cyan);
-    flex-shrink: 0;
-  }
-
-  .tool-item-icon svg { width: 15px; height: 15px; }
-
-  .tool-item-body { flex: 1; min-width: 0; }
-
-  .tool-item-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-hi);
-    margin-bottom: 2px;
-  }
-
-  .tool-item-desc { font-size: 12.5px; color: var(--text-lo); line-height: 1.45; }
-
-  .next-steps { display: flex; flex-direction: column; gap: 12px; }
-
-  .next-step { display: flex; gap: 12px; align-items: flex-start; padding: 2px 0; }
-
-  .next-step-number {
-    width: 26px; height: 26px;
-    color: white;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
-  .next-step:nth-child(5n+1) .next-step-number { background: linear-gradient(135deg, var(--violet), #7c3aed); box-shadow: 0 2px 10px var(--violet-glow); }
-  .next-step:nth-child(5n+2) .next-step-number { background: linear-gradient(135deg, var(--pink), #db2777); box-shadow: 0 2px 10px var(--pink-glow); }
-  .next-step:nth-child(5n+3) .next-step-number { background: linear-gradient(135deg, var(--cyan), #0891b2); box-shadow: 0 2px 10px var(--cyan-glow); }
-  .next-step:nth-child(5n+4) .next-step-number { background: linear-gradient(135deg, var(--amber), #d97706); box-shadow: 0 2px 10px var(--amber-glow); }
-  .next-step:nth-child(5n+5) .next-step-number { background: linear-gradient(135deg, var(--emerald), #059669); box-shadow: 0 2px 10px var(--emerald-glow); }
-
-  .next-step-text { font-size: 14px; color: var(--text-mid); line-height: 1.6; flex: 1; }
-  .next-step-text strong { color: var(--text-hi); font-weight: 600; }
-
-  .summary-actions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
-
-  .btn-copy {
-    flex: 1; min-width: 180px;
-    justify-content: center;
-    padding: 14px 22px;
-    font-size: 15px;
-  }
-
-  .btn-restart {
-    flex: 1; min-width: 140px;
-    justify-content: center;
-    padding: 14px 22px;
-    font-size: 15px;
-  }
-
-  .btn-copy.copied {
-    background: linear-gradient(135deg, var(--emerald), #059669);
-    box-shadow: 0 4px 20px var(--emerald-glow);
-  }
-
-  .toast {
-    position: fixed;
-    bottom: 28px; left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--bg-3);
-    color: var(--text-hi);
-    padding: 12px 22px;
-    border-radius: var(--radius-md);
-    font-size: 14px;
-    font-weight: 500;
-    border: 1px solid var(--border-2);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  .toast svg { width: 16px; height: 16px; color: var(--emerald); }
-
-  @media (max-width: 720px) {
-    .header { padding: 14px 16px; }
-    .brand-subtitle { display: none; }
-    .progress-wrap { padding: 16px; }
-    .progress-dot-label { display: none; }
-    .explainer-wrap { padding: 20px 16px 0; }
-    .explainer-toggle { padding: 14px 16px; }
-    .explainer-content { padding: 4px 16px 20px; }
-    .explainer-hint { display: none; }
-    .mechanics { grid-template-columns: 1fr 1fr; gap: 8px; }
-    .main { padding: 28px 16px 48px; }
-    .step-title { font-size: 24px; }
-    .step-description { font-size: 14px; }
-    .options { grid-template-columns: 1fr; gap: 12px; }
-    .options.triple { grid-template-columns: 1fr; }
-    .option { padding: 18px; }
-    .summary-title { font-size: 26px; }
-    .summary-subtitle { font-size: 14px; }
-    .summary-card { padding: 22px; border-radius: var(--radius-lg); }
-    .nav { flex-direction: column-reverse; }
-    .nav .btn { width: 100%; justify-content: center; }
-    .summary-actions { flex-direction: column; }
-    .btn-copy, .btn-restart { width: 100%; }
-  }
+:root{color-scheme:light;--bg:#f4f5ef;--surface:#fff;--ink:#17231f;--muted:#586760;--faint:#dce2d8;--line:#d6ded4;--accent:#175d43;--accent2:#d5eedc;--dark:#172b25;--dark2:#203a31;--mint:#b9f1c8;--amber:#9e551b;--shadow:0 12px 35px #20352a0c;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input,a,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.5}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--accent)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #599c71;outline-offset:3px}button{touch-action:manipulation}p,h1,h2,h3,h4{margin:0}p{color:var(--muted)}h1,h2,h3{letter-spacing:-.037em;line-height:1.15}button, a{ -webkit-tap-highlight-color:transparent}.wrap{max-width:1390px;padding:0 42px;margin:auto}.mono{font:600 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.105em}.muted{color:var(--muted)}.top{border-bottom:1px solid var(--line);background:var(--surface)}.top-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.mark{width:37px;height:37px;border:1px solid var(--accent);border-radius:11px;display:grid;place-items:center;background:var(--accent);color:white}.mark svg{width:22px;height:22px}.brand-text{font-weight:750;line-height:1.12;letter-spacing:-.04em}.brand-text small{display:block;color:var(--muted);font-size:11px;letter-spacing:0;font-weight:450;margin-top:3px}.head-links{display:flex;gap:16px;align-items:center;font-size:13px;font-weight:650;color:var(--muted)}.head-links a{text-decoration:none}.hero{padding:42px 0 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}.hero h1{font-size:clamp(35px,4.2vw,60px);font-weight:750;letter-spacing:-.065em}.hero p{margin-top:11px;font-size:16px;max-width:670px}.hero-side{max-width:215px;display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.35}.hero-side .dot{margin-top:3px}.dot{display:inline-block;width:8px;height:8px;min-width:8px;border-radius:50%;background:#66ab77}.tabs{display:flex;gap:3px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:20px}.tab{border:0;background:none;color:var(--muted);padding:10px 19px 13px;font-weight:650;font-size:14px;position:relative}.tab.active{color:var(--accent)}.tab.active::after{content:"";position:absolute;bottom:-1px;height:3px;background:var(--accent);left:14px;right:14px;border-radius:3px 3px 0 0}.tab:hover{color:var(--accent)}.tab .tab-index{font:500 11px ui-monospace,monospace;opacity:.65;margin-right:6px}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(325px,.94fr);align-items:start;gap:20px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.panel-body{padding:25px}.question-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section-title{font-size:clamp(25px,3vw,34px);line-height:1.13;font-weight:740}.sub{color:var(--muted);font-size:14px;margin-top:8px;max-width:650px}.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:13px 15px;border-bottom:1px solid var(--line);background:#fafbf8}.step{border:0;padding:7px 2px;background:transparent;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;color:var(--muted);font-size:10px;line-height:1.18;font-weight:620}.step .step-bar{height:4px;width:100%;border-radius:5px;background:#dce4d9}.step.current{color:var(--accent)}.step.current .step-bar{background:var(--accent)}.step.visited .step-bar{background:#91be9b}.step:hover .step-bar{background:#7bac8c}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:23px}.choice{width:100%;border:1px solid var(--line);background:#fbfcfa;text-align:left;border-radius:13px;padding:15px;display:flex;gap:12px;align-items:flex-start;min-height:90px;position:relative;transition:background .15s,border .15s,transform .15s}.choice:hover{border-color:#9bb8a4;background:#f3f7f0;transform:translateY(-1px)}.choice.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:#e8f4e9}.choice .ico{width:32px;height:32px;min-width:32px;background:#edf0e9;border-radius:8px;color:#45574d;display:grid;place-items:center}.choice.selected .ico{background:var(--accent);color:#fff}.ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.choice-text{min-width:0;padding-right:13px}.choice strong{display:block;font-size:14px;font-weight:700;line-height:1.25;letter-spacing:-.016em}.choice small{display:block;color:var(--muted);font-size:12px;line-height:1.38;margin-top:5px}.check{position:absolute;right:11px;top:13px;border:1px solid #aebdb0;border-radius:50%;width:15px;height:15px;display:grid;place-items:center;font-size:10px;color:transparent;background:white}.selected .check{color:white;background:var(--accent);border-color:var(--accent)}.multi .check{border-radius:4px}.hint{margin-top:19px;border-left:3px solid #86b88e;padding:9px 13px;background:#f1f6ef;color:#43604b;border-radius:0 7px 7px 0;font-size:12px;line-height:1.48}.controls{border-top:1px solid var(--line);padding:15px 25px;display:flex;justify-content:space-between;gap:9px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-weight:680;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;text-decoration:none;line-height:1.25;min-height:42px;transition:background .15s,border .15s}.btn:hover{background:#edf4ec;border-color:#acc8b1}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:#104c36}.btn.quiet{border-color:transparent;background:transparent;color:var(--muted)}.btn.quiet:hover{background:#f0f3ed}.button-row{display:flex;gap:8px;flex-wrap:wrap}.preview{background:var(--dark);color:white;border-color:var(--dark);box-shadow:0 12px 40px #13302422;position:sticky;top:16px}.preview-top{padding:22px 24px 18px;background:linear-gradient(150deg,#2c493b,#172b25 72%)}.preview-top .mono{color:#b4d7b8;display:flex;gap:8px;align-items:center}.arch-title{font-size:clamp(24px,2.4vw,36px);line-height:1.1;letter-spacing:-.055em;margin-top:13px;font-weight:720;color:#fff}.preview-top p{color:#c8d8cd;font-size:13px;margin-top:9px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.tag{padding:4px 8px;border-radius:999px;border:1px solid #b9cbb9;background:#f4f8f2;color:#385645;font-size:11px;font-weight:650;line-height:1.4}.preview .tag{background:#2b493a;color:#c5e8ca;border-color:#55745d}.blueprint{padding:19px 23px 22px;display:grid;gap:0;justify-items:center;border-top:1px solid #3b5547;border-bottom:1px solid #3b5547;background:radial-gradient(#58766542 .7px,transparent .7px) 0 0/14px 14px,#1b3128}.node{background:#2c4738;border:1px solid #64806a;border-radius:9px;min-width:0;width:100%;padding:11px 12px;display:flex;gap:11px;align-items:center;color:#e8f5e9;position:relative}.node .ico{background:#3b5d46;color:#d9ebda;width:32px;height:32px}.node.core{border-color:#9ad5aa;background:#d5f0d9;color:#183522}.node.core .ico{background:#286447;color:#fff}.node.core .node-sub{color:#45624b}.node strong{font-size:13px;letter-spacing:-.01em;line-height:1.15;display:block}.node-sub{font-size:11px;line-height:1.3;color:#b8d2bb;margin-top:3px;display:block}.connector{width:1px;height:16px;background:#86bd91;position:relative}.connector:after{content:"";position:absolute;bottom:0;left:-3px;border-top:5px solid #86bd91;border-left:3px solid transparent;border-right:3px solid transparent}.branch{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}.branch .node{padding:9px;gap:7px;align-items:flex-start}.branch .ico{width:25px;min-width:25px;height:25px}.branch .ico svg{width:15px;height:15px}.branch .node strong{font-size:11px}.branch .node-sub{font-size:10px}.branch-caption{color:#a6c4ac;font:500 10px ui-monospace,monospace;line-height:1.5;margin:4px 0 7px;text-align:center}.preview-bottom{padding:17px 24px 22px}.preview-bottom .mono{font-size:10px;color:#c2d7c6}.preview-bottom p{color:#cfdfd1;font-size:13px;line-height:1.45;margin:7px 0 13px}.preview-bottom .btn{width:100%;color:#142d20;background:#d5f0d9;border-color:#d5f0d9}.preview-bottom .btn:hover{background:#b4e5be}.preview-bottom .warn{background:#69502d50;color:#ffe1ad;border:1px solid #927548;border-radius:9px;padding:9px 11px;margin:12px 0;font-size:12px}.summary-strip{padding:15px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:13px;margin-top:16px;background:#fafbf8}.summary-strip .mono{color:var(--muted);margin-right:4px}.summary-strip button{border:1px solid var(--line);background:white;border-radius:7px;font-size:11px;font-weight:650;padding:6px 8px;color:var(--muted)}.summary-strip button:hover{color:var(--accent);border-color:var(--accent)}.footer{margin-top:36px;border-top:1px solid var(--line);padding:21px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}.footer a{color:var(--muted)}.small-link{color:var(--accent);font-weight:650;font-size:12px}.compare-intro,.build-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:19px}.compare-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}.route{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:13px;box-shadow:var(--shadow)}.route.toprank{border:2px solid var(--accent);padding:19px}.route.selectedroute{box-shadow:0 0 0 2px #8bb79a60}.route-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--accent);min-height:18px}.route h3{font-size:25px}.route p{font-size:13px}.route .trade{border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}.route .trade strong{color:var(--ink);display:block;margin-bottom:3px}.route .btn{margin-top:auto}.metrics{display:grid;gap:9px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.metric{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px}.metric span:first-child{color:var(--muted)}.meter{display:flex;gap:4px;align-items:center}.meter i{width:16px;height:6px;background:#e1e7de;border-radius:3px}.meter i.on{background:#4f9166}.metric b{font-size:11px;font-weight:650;white-space:nowrap}.explain-card{padding:21px;border:1px solid var(--line);border-radius:var(--radius);background:#fafbf8}.explain-card h3{font-size:18px;margin-bottom:8px}.explain-card p{font-size:13px}.build-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(325px,.94fr);gap:20px;align-items:start}.build-main{display:grid;gap:15px}.block{padding:23px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow)}.block h3{font-size:23px;margin-bottom:6px}.block .desc{font-size:13px;margin-bottom:14px}.stack{display:grid;gap:0}.stackrow{display:grid;grid-template-columns:105px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.stackrow:first-child{border-top:0}.stackrow .mono{color:var(--muted);font-size:10px;padding-top:3px}.stackrow strong{display:block;font-size:14px}.stackrow p{font-size:12px;margin-top:4px}.stackrow a{font-size:12px;display:inline-block;color:var(--accent);font-weight:620;margin:5px 10px 0 0}.milestone{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.milestone:last-child{border-bottom:0}.milestone input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex-shrink:0}.milestone strong{font-size:14px;display:block}.milestone p{font-size:12px;margin-top:3px}.milestone.done strong{color:var(--muted);text-decoration:line-through}.progress-info{display:flex;justify-content:space-between;margin:9px 0;font-size:12px;color:var(--muted);gap:10px}.progress-track{height:7px;background:#e5ebe1;border-radius:10px;margin-bottom:10px;overflow:hidden}.progress-track span{height:100%;display:block;background:var(--accent);transition:width .2s}.bulletlist{margin:10px 0 0;padding-left:19px;color:var(--muted);font-size:13px;display:grid;gap:8px}.bulletlist strong{color:var(--ink)}.note{border:1px solid #dfcfb8;background:#fffbef;border-radius:12px;padding:12px 14px;color:#855625;font-size:13px;margin:10px 0}.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.source-list a{background:#f6f8f3;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;text-decoration:none;font-weight:650;color:var(--accent)}.source-list a:hover{border-color:var(--accent)}.dialog{border:1px solid var(--line);border-radius:16px;padding:25px;max-width:min(620px,calc(100vw - 30px));max-height:85vh;overflow:auto;background:var(--surface);color:var(--ink);box-shadow:0 20px 70px #172b2533}.dialog::backdrop{background:#172b2588}.dialog h2{font-size:25px;margin-bottom:9px}.glossary{display:grid;gap:13px;margin:19px 0}.glossary dt{font-weight:700;font-size:14px}.glossary dd{margin:4px 0 0;color:var(--muted);font-size:13px}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,10px);background:#173a2b;color:white;border:1px solid #5b9871;padding:13px 18px;border-radius:12px;font-size:13px;box-shadow:0 9px 30px #172b253b;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1500px){.wrap{max-width:1450px}}
+@media(max-width:1050px){.wrap{padding:0 24px}.panel-body{padding:21px}.controls{padding:14px 21px}.choice{padding:12px;gap:9px}.choice-text{padding-right:10px}.layout,.build-layout{gap:14px}.route{padding:16px}.route.toprank{padding:15px}.preview-top,.preview-bottom{padding-left:19px;padding-right:19px}.blueprint{padding-left:18px;padding-right:18px}}
+@media(max-width:780px){.wrap{padding:0 17px}.top-inner{height:59px}.hero{padding:28px 0 19px}.hero h1{font-size:39px}.hero p{font-size:14px}.hero-side{display:none}.layout,.build-layout{grid-template-columns:1fr}.preview{position:static}.tabs{margin-bottom:15px}.tab{padding:9px 12px 12px}.tab.active:after{left:10px;right:10px}.compare-cards{grid-template-columns:1fr}.route h3{font-size:23px}.route{gap:10px}.compare-intro,.build-head{flex-wrap:wrap}.panel-body{padding:19px}.controls{padding:13px 19px}.blueprint{padding:19px;max-width:100%}.preview-top{padding:20px}.summary-strip{margin-top:12px}.footer{margin-top:27px}.hero p{max-width:530px}}
+@media(max-width:430px){.wrap{padding:0 12px}.head-links{gap:11px;font-size:12px}.head-links a:first-child{display:none}.brand-text small{font-size:10px}.hero h1{font-size:34px}.tab{font-size:12px;padding:10px 10px 13px}.tab-index{display:none}.choice{flex-direction:column;min-height:117px;gap:8px;padding:11px}.choice .ico{width:29px;height:29px;min-width:29px}.choice strong{font-size:13px}.choice small{font-size:11px}.choice-text{padding-right:0}.choice-grid{margin-top:16px;gap:8px}.steps{padding:10px 10px}.step{font-size:8px;gap:5px}.section-title{font-size:26px}.question-head{margin-bottom:12px}.panel-body{padding:17px}.controls{padding:11px 16px}.block{padding:17px}.stackrow{grid-template-columns:1fr;gap:4px}.source-list{grid-template-columns:1fr}.button-row .btn{font-size:12px}.preview-top{padding:20px}.summary-strip .mono{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{body{background:#fff;font-size:11pt}.top,.hero,.tabs,.footer,.button-row,.controls,.summary-strip,.toast,.head-links,.preview-bottom .btn,.build-head .btn{display:none!important}.wrap{max-width:none;padding:0}.build-layout{display:block}.preview{position:static;break-inside:avoid;margin:12px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.block{box-shadow:none;margin:10px 0;break-inside:avoid}.build-main{display:block}.build-head{margin-top:15px}.milestone{break-inside:avoid}a{text-decoration:none}}
 </style>
 </head>
 <body>
-<div class="app">
-
-  <header class="header">
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-logo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 8V4H8"/>
-            <rect width="16" height="12" x="4" y="8" rx="2"/>
-            <path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-title">AI Agent Roadmap</span>
-          <span class="brand-subtitle">by <a href="https://swetlanaai.com" target="_blank" rel="noopener">Swetlana AI</a></span>
-        </div>
-      </div>
-      <div class="step-indicator">
-        Step <strong id="stepNum">1</strong> of 5
-      </div>
-    </div>
-  </header>
-
-  <div class="progress-wrap">
-    <div class="progress-inner">
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <div class="progress-dots" id="progressDots"></div>
-    </div>
-  </div>
-
-  <div class="explainer-wrap">
-    <div class="explainer-inner">
-      <div class="explainer" id="explainer">
-        <button class="explainer-toggle" id="explainerToggle" aria-expanded="false" aria-controls="explainerBody">
-          <div class="explainer-toggle-left">
-            <div class="explainer-spark">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M12 16v-4"/>
-                <path d="M12 8h.01"/>
-              </svg>
-            </div>
-            <div class="explainer-label">
-              <span class="explainer-title">What is this &amp; how does an AI agent actually work?</span>
-              <span class="explainer-hint">A 2-minute primer before you start</span>
-            </div>
-          </div>
-          <svg class="explainer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </button>
-        <div class="explainer-body" id="explainerBody">
-          <div class="explainer-content">
-            <p class="lead">This tool turns the messy decision of "I should probably get an AI agent" into a concrete, personalized plan — the right tools, the right channel, the right way to feed it knowledge, and a clear set of next steps. Answer five quick questions and you'll walk away with a roadmap you can actually execute.</p>
-
-            <p>An <strong>AI agent</strong> (or chatbot, or support bot — same thing) is software that talks to your customers on your behalf. It answers questions, qualifies leads, books calls, and routes anything it can't handle to a human. For a small business, a good one runs 24/7, speaks every language your customers do, and handles the repetitive conversations that eat your evenings.</p>
-
-            <div class="explainer-section-title">The Four Mechanics of Every Agent</div>
-
-            <div class="mechanics">
-              <div class="mechanic">
-                <span class="mechanic-num">1</span>
-                <div class="mechanic-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                <div class="mechanic-name">Channel</div>
-                <div class="mechanic-desc">Where the conversation lives — your website, WhatsApp, Instagram, etc.</div>
-              </div>
-              <div class="mechanic">
-                <span class="mechanic-num">2</span>
-                <div class="mechanic-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 2v10l7-7"/></svg>
-                </div>
-                <div class="mechanic-name">Brain</div>
-                <div class="mechanic-desc">The LLM (GPT, Claude, Gemini) that understands and generates responses.</div>
-              </div>
-              <div class="mechanic">
-                <span class="mechanic-num">3</span>
-                <div class="mechanic-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-                </div>
-                <div class="mechanic-name">Knowledge</div>
-                <div class="mechanic-desc">Your content — website, PDFs, FAQs — fed to the brain so it knows your business.</div>
-              </div>
-              <div class="mechanic">
-                <span class="mechanic-num">4</span>
-                <div class="mechanic-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-                </div>
-                <div class="mechanic-name">Actions</div>
-                <div class="mechanic-desc">What it can do — collect emails, book meetings, hand off to a human.</div>
-              </div>
-            </div>
-
-            <div class="mechanics-flow">
-              <strong>The flow:</strong> A customer sends a message through the <em>channel</em>. The <em>brain</em> reads it, checks your <em>knowledge</em> for relevant facts, writes a reply, and triggers an <em>action</em> if needed (like saving a lead or sending a Calendly link). Every platform — Chatbase, ManyChat, Voiceflow — is just a different wrapper around these same four pieces.
-            </div>
-
-            <div class="explainer-section-title">What You Don't Need to Worry About</div>
-
-            <p>You don't need to train a model, write code, or understand vector databases to ship something useful. Modern no-code platforms handle <code>embeddings</code>, retrieval, and hosting for you — your job is to make good decisions about <strong>what the bot does, where it lives, and what it knows</strong>. That's exactly what this wizard walks you through.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <main class="main">
-    <div class="container">
-
-      <section class="step active" data-step="1">
-        <div class="step-header">
-          <span class="step-badge">◆ Goal</span>
-          <h1 class="step-title">What is the main task?</h1>
-          <p class="step-description">Start by defining the primary job your AI agent will handle. This shapes every other decision on your roadmap.</p>
-        </div>
-        <div class="options" data-options="goal">
-          <button class="option" data-value="faq">
-            <div class="option-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-                <path d="M12 17h.01"/>
-                <circle cx="12" cy="12" r="10"/>
-              </svg>
-            </div>
-            <div class="option-title">Answering FAQs</div>
-            <div class="option-hint">Handle repeat questions about hours, pricing, policies, shipping.</div>
-            <div class="option-check">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-          </button>
-          <button class="option" data-value="leads">
-            <div class="option-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <line x1="19" y1="8" x2="19" y2="14"/>
-                <line x1="22" y1="11" x2="16" y2="11"/>
-              </svg>
-            </div>
-            <div class="option-title">Capturing Leads</div>
-            <div class="option-hint">Qualify visitors, collect contact details, book calls or demos.</div>
-            <div class="option-check">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-          </button>
-        </div>
-        <div class="analysis" data-analysis="goal"></div>
-        <div class="nav">
-          <button class="btn btn-secondary" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Back
-          </button>
-          <button class="btn btn-primary btn-next" disabled>
-            Continue
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </section>
-
-      <section class="step" data-step="2">
-        <div class="step-header">
-          <span class="step-badge">◆ Channel</span>
-          <h1 class="step-title">Where will customers find it?</h1>
-          <p class="step-description">The deployment channel determines tooling complexity and the no-code vs. API setup path.</p>
-        </div>
-        <div class="options" data-options="channel">
-          <button class="option" data-value="website">
-            <div class="option-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                <path d="M3 9h18"/>
-                <path d="M9 21V9"/>
-              </svg>
-            </div>
-            <div class="option-title">Website Widget</div>
-            <div class="option-hint">Embedded chat bubble on your site — fastest to deploy.</div>
-            <div class="option-check">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-          </button>
-          <button class="option" data-value="whatsapp">
-            <div class="option-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-              </svg>
-            </div>
-            <div class="option-title">WhatsApp / Social</div>
-            <div class="option-hint">Meet customers on WhatsApp, Instagram or Messenger.</div>
-            <div class="option-check">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-          </button>
-        </div>
-        <div class="analysis" data-analysis="channel"></div>
-        <div class="nav">
-          <button class="btn btn-secondary btn-back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Back
-          </button>
-          <button class="btn btn-primary btn-next" disabled>
-            Continue
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </section>
-
-      <section class="step" data-step="3">
-        <div class="step-header">
-          <span class="step-badge">◆ Knowledge Source</span>
-          <h1 class="step-title">What info do you already have?</h1>
-          <p class="step-description">Your existing content fuels the agent's brain. The format of that content drives the ingestion method.</p>
-        </div>
-        <div class="options triple" data-options="knowledge">
-          <button class="option" data-value="website">
-            <div class="option-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="2" y1="12" x2="22" y2="12"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
-            </div>
-            <div class="option-title">A clean website</div>
-            <div class="option-hint">Well-organized pages with clear content and structure.</div>
-            <div class="option-check">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-          </button>
-          <button class="option" data-value="pdfs">
-            <div class="option-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="9" y1="15" x2="15" y2="15"/>
-                <line x1="9" y1="11" x2="15" y2="11"/>
-              </svg>
-            </div>
-            <div class="option-title">PDFs / Docs</div>
-            <div class="option-hint">Manuals, brochures, policies, spreadsheets, transcripts.</div>
-            <div class="option-check">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-          </button>
-          <button class="option" data-value="nothing">
-            <div class="option-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="12" y1="8" x2="12" y2="12"/>
-                <line x1="12" y1="16" x2="12.01" y2="16"/>
-              </svg>
-            </div>
-            <div class="option-title">Nothing yet</div>
-            <div class="option-hint">Starting fresh — no documented content to work from.</div>
-            <div class="option-check">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-          </button>
-        </div>
-        <div class="analysis" data-analysis="knowledge"></div>
-        <div class="nav">
-          <button class="btn btn-secondary btn-back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Back
-          </button>
-          <button class="btn btn-primary btn-next" disabled>
-            Continue
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </section>
-
-      <section class="step" data-step="4">
-        <div class="step-header">
-          <span class="step-badge">◆ Human Handoff</span>
-          <h1 class="step-title">What happens when the AI is stuck?</h1>
-          <p class="step-description">Every agent hits edge cases. Your "escape hatch" is where AI hands off to a human — and where real conversions happen.</p>
-        </div>
-        <div class="options" data-options="handoff">
-          <button class="option" data-value="email">
-            <div class="option-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </div>
-            <div class="option-title">Send me an Email</div>
-            <div class="option-hint">AI captures the query and emails you a transcript to reply to.</div>
-            <div class="option-check">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-          </button>
-          <button class="option" data-value="calendly">
-            <div class="option-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
-            </div>
-            <div class="option-title">Link to my Calendly</div>
-            <div class="option-hint">AI drops a scheduling link so prospects book directly.</div>
-            <div class="option-check">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-          </button>
-        </div>
-        <div class="analysis" data-analysis="handoff"></div>
-        <div class="nav">
-          <button class="btn btn-secondary btn-back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Back
-          </button>
-          <button class="btn btn-primary btn-next" disabled>
-            Generate Roadmap
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </section>
-
-      <section class="step" data-step="5">
-        <div class="summary-hero">
-          <span class="summary-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Roadmap Ready
-          </span>
-          <h1 class="summary-title">Your AI Agent Roadmap</h1>
-          <p class="summary-subtitle">A tailored plan based on your business. Use it as your blueprint to get to launch.</p>
-        </div>
-
-        <div class="summary-card" id="summaryCard"></div>
-
-        <div class="summary-actions">
-          <button class="btn btn-primary btn-copy" id="btnCopy">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
-            <span>Copy Roadmap</span>
-          </button>
-          <button class="btn btn-secondary btn-restart" id="btnRestart">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="1 4 1 10 7 10"/>
-              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
-            </svg>
-            Start Over
-          </button>
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <div class="toast" id="toast">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    <span id="toastText">Roadmap copied to clipboard</span>
-  </div>
-
-</div>
-
+<header class="top"><div class="wrap top-inner">
+<a class="brand" href="https://swetlanaai.com/"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5m0 0V5h5m-5 7v7h5"/></svg></div><div class="brand-text">AI Agent Roadmap<small>by Swetlana AI</small></div></a>
+<div class="head-links"><a href="https://github.com/Swetlana-AI/ai-agent-roadmap" target="_blank" rel="noopener">GitHub ↗</a><button class="btn quiet" id="guideBtn">Architecture guide</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero"><div><h1>Design your AI agent.</h1><p>Start with the problem. Find the simplest architecture that works, compare your options, and leave with a plan you can actually build.</p></div><div class="hero-side"><span class="dot"></span><span>Runs entirely in your browser. No account or API key needed.</span></div></section>
+<nav class="tabs" aria-label="Roadmap views"><button class="tab active" data-view="configure" aria-current="page"><span class="tab-index">01</span>Configure</button><button class="tab" data-view="compare"><span class="tab-index">02</span>Compare</button><button class="tab" data-view="build"><span class="tab-index">03</span>Build plan</button></nav>
+<section id="configure"></section>
+<section id="compare" hidden></section>
+<section id="build" hidden></section>
+<footer class="footer"><div>Created by <a href="https://swetlanaai.com/">Swetlana AI</a> · <a href="https://swetlana-ai.github.io/">More experiments</a></div><div><button class="btn quiet" id="sourcesBtn">Concepts & sources</button> <button class="btn quiet" id="resetBtn">Reset configuration</button></div></footer>
+</main>
+<dialog id="guide" class="dialog"><div id="guideContent"></div><button class="btn primary" id="closeGuide">Close</button></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><div class="wrap"><p>This interactive planner requires JavaScript. Enable it and reload the page.</p></div></noscript>
 <script>
-  const STEPS = [
-    { key: 'goal', label: 'Goal' },
-    { key: 'channel', label: 'Channel' },
-    { key: 'knowledge', label: 'Knowledge' },
-    { key: 'handoff', label: 'Handoff' },
-    { key: 'summary', label: 'Summary' }
-  ];
-
-  const ANALYSIS = {
-    goal: {
-      faq: {
-        title: 'You need a Knowledge-base driven bot',
-        body: `Your agent's core job is <strong>retrieval, not conversation</strong>. It has to pull the right answer from your existing content and deliver it in a clear, friendly way. Prioritize tools built around <code>RAG</code> (retrieval-augmented generation) — they let you point the bot at your content and let it answer with the exact wording you'd use yourself. The goal is <strong>accuracy over cleverness</strong>: a customer leaves satisfied when the hours, return policy, or pricing detail is right on the first try.`
-      },
-      leads: {
-        title: 'You need Form-filling logic',
-        body: `Your agent's core job is <strong>qualification, not education</strong>. It should guide visitors through a short sequence of questions — name, email, company size, budget, timeline — and then route that data somewhere useful (a CRM, a spreadsheet, or your inbox). Look for platforms that support <strong>conditional flows</strong> and webhook/Zapier integrations. Keep the form short: each extra field drops conversion, so ask only what you need to qualify and follow up.`
-      }
-    },
-    channel: {
-      website: {
-        title: 'Website widgets are the no-code shortcut',
-        body: `A website widget is the <strong>fastest path to launch</strong> — usually a single <code>&lt;script&gt;</code> tag you paste into your site. Tools like <strong>Chatbase</strong>, <strong>InsertChat</strong>, or <strong>Tidio</strong> let you upload content, style the bubble, and be live within an afternoon, no developer required. You get full control over look and feel, and analytics come baked in. Start here if you want a working agent this week.`
-      },
-      whatsapp: {
-        title: 'WhatsApp requires an API bridge',
-        body: `Meta doesn't let you plug a bot directly into WhatsApp — you need an approved <strong>Business API provider</strong> sitting in between. Platforms like <strong>ManyChat</strong>, <strong>Wati</strong>, or <strong>Respond.io</strong> handle that bridge for you and give you a visual builder on top. Expect a <strong>1–2 week onboarding window</strong> for phone number verification and business approval, plus per-conversation pricing. The payoff: you meet customers in the app they already check 20 times a day.`
-      }
-    },
-    knowledge: {
-      website: {
-        title: 'Use website scraping',
-        body: `Point the tool at your domain and let it <strong>crawl and ingest</strong> every page automatically. Most modern bot platforms (Chatbase, InsertChat, Voiceflow) have a one-click "import from URL" feature that handles this. The big win: when you update a page, you <strong>re-sync</strong> and the bot's knowledge updates too — no manual editing. Just make sure your site is clean and well-structured first; messy pages produce messy answers.`
-      },
-      pdfs: {
-        title: 'Use Vector Uploads',
-        body: `PDFs, Word docs, and transcripts need to be <strong>chunked and embedded</strong> into a vector database so the AI can search them semantically. Practically, you just drag-and-drop files into your bot platform — it handles the <code>embedding</code> and retrieval under the hood. Tip: <strong>split large PDFs by topic</strong> before uploading (one doc per product or policy), and strip out headers/footers. Cleaner inputs mean dramatically better answers.`
-      },
-      nothing: {
-        title: 'Start with a content sprint',
-        body: `Before touching any AI tool, <strong>write down your 20 most-asked questions and their answers</strong> in a single Google Doc. This is your MVP knowledge base. Then skim support emails, reviews, and sales call notes for the next 20. You'll get further in one afternoon of writing than in a week of tool evaluation — the bot is only as good as the content behind it, and generic pretrained knowledge isn't a substitute for your specific business facts.`
-      }
-    },
-    handoff: {
-      email: {
-        title: 'Email handoff — reliable but slow',
-        body: `An email fallback is <strong>simple and zero-friction to set up</strong>: the bot emails you a transcript whenever it's stuck or the user asks for a human. It works, but there's a catch — <strong>conversion decays fast</strong>. Every hour a prospect waits for your reply, the odds of closing drop. This path makes sense for support-heavy FAQ bots, less so when you're trying to book meetings or qualify hot leads.`
-      },
-      calendly: {
-        title: 'A Calendly link is the highest-converting escape hatch',
-        body: `For a small business, a direct <strong>Calendly (or Cal.com) link is the single highest-leverage move</strong> you can make. The moment the bot says "let me connect you with the owner" and drops a booking link, you've converted a curious visitor into a <strong>scheduled call</strong> — no email tag, no lost momentum. It also sets expectations: prospects who book are pre-qualified and committed. For lead-gen especially, this is the escape hatch that actually pays for the whole setup.`
-      }
-    }
-  };
-
-  const LABELS = {
-    goal: { faq: 'Answering FAQs', leads: 'Capturing Leads' },
-    channel: { website: 'Website Widget', whatsapp: 'WhatsApp / Social Media' },
-    knowledge: { website: 'Clean website', pdfs: 'PDFs / Docs', nothing: 'Nothing yet' },
-    handoff: { email: 'Email handoff', calendly: 'Calendly link' }
-  };
-
-  const state = { step: 1, goal: null, channel: null, knowledge: null, handoff: null };
-
-  function renderProgressDots() {
-    const container = document.getElementById('progressDots');
-    container.innerHTML = '';
-    STEPS.forEach((s, i) => {
-      const idx = i + 1;
-      const dot = document.createElement('div');
-      dot.className = 'progress-dot';
-      dot.setAttribute('data-idx', idx);
-      if (idx === state.step) dot.classList.add('active');
-      if (idx < state.step) dot.classList.add('completed');
-      dot.innerHTML = `
-        <div class="progress-dot-circle">${idx < state.step ? '✓' : idx}</div>
-        <div class="progress-dot-label">${s.label}</div>
-      `;
-      container.appendChild(dot);
-    });
-  }
-
-  function updateProgress() {
-    const pct = (state.step / STEPS.length) * 100;
-    document.getElementById('progressFill').style.width = pct + '%';
-    document.getElementById('stepNum').textContent = state.step;
-    renderProgressDots();
-  }
-
-  function showStep(n) {
-    document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
-    const target = document.querySelector(`.step[data-step="${n}"]`);
-    if (target) target.classList.add('active');
-    state.step = n;
-    updateProgress();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (n === 5) renderSummary();
-  }
-
-  document.querySelectorAll('[data-options]').forEach(group => {
-    const key = group.dataset.options;
-    group.querySelectorAll('.option').forEach(opt => {
-      opt.addEventListener('click', () => {
-        group.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
-        opt.classList.add('selected');
-        state[key] = opt.dataset.value;
-
-        const analysisEl = document.querySelector(`[data-analysis="${key}"]`);
-        const content = ANALYSIS[key][opt.dataset.value];
-        analysisEl.innerHTML = `
-          <div class="analysis-header">
-            <div class="analysis-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-              </svg>
-            </div>
-            <span class="analysis-label">Expert Analysis</span>
-          </div>
-          <div class="analysis-title">${content.title}</div>
-          <div class="analysis-body">${content.body}</div>
-        `;
-        requestAnimationFrame(() => { analysisEl.classList.add('visible'); });
-
-        const step = opt.closest('.step');
-        const nextBtn = step.querySelector('.btn-next');
-        if (nextBtn) nextBtn.disabled = false;
-      });
-    });
-  });
-
-  document.querySelectorAll('.btn-next').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (state.step < STEPS.length) showStep(state.step + 1);
-    });
-  });
-
-  document.querySelectorAll('.btn-back').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (state.step > 1) showStep(state.step - 1);
-    });
-  });
-
-  function buildRecommendations() {
-    const tools = [];
-    if (state.channel === 'website') {
-      tools.push({ name: 'Chatbase or InsertChat', desc: 'No-code website widget builders with URL and document ingestion.' });
-    } else {
-      tools.push({ name: 'ManyChat or Wati', desc: 'WhatsApp Business API bridge with visual bot builder.' });
-    }
-    if (state.knowledge === 'website') {
-      tools.push({ name: 'Website crawler (built-in)', desc: 'Auto-sync your site pages so the bot stays up to date.' });
-    } else if (state.knowledge === 'pdfs') {
-      tools.push({ name: 'Vector store upload', desc: 'Drag-and-drop PDFs and docs; platform handles embeddings.' });
-    } else {
-      tools.push({ name: 'Google Docs knowledge base', desc: 'Start with a single FAQ doc; grow it from support inbox patterns.' });
-    }
-    if (state.handoff === 'calendly') {
-      tools.push({ name: 'Calendly or Cal.com', desc: 'Embed your booking link as the human handoff step.' });
-    } else {
-      tools.push({ name: 'Email webhook (Zapier / Make)', desc: 'Forward unanswered conversations to your inbox instantly.' });
-    }
-    if (state.goal === 'leads') {
-      tools.push({ name: 'CRM connector', desc: 'Push qualified leads into HubSpot, Pipedrive, or a Google Sheet.' });
-    }
-    return tools;
-  }
-
-  function buildNextSteps() {
-    const steps = [];
-    if (state.knowledge === 'nothing') {
-      steps.push(`<strong>Write your top 20 FAQs</strong> in a single Google Doc — this is your MVP knowledge base before you touch any tool.`);
-    } else if (state.knowledge === 'pdfs') {
-      steps.push(`<strong>Clean and split your PDFs</strong> by topic (one per product or policy) and strip headers/footers for better retrieval.`);
-    } else {
-      steps.push(`<strong>Audit your top 10 pages</strong> for clarity and remove outdated content before running a full site crawl.`);
-    }
-    if (state.channel === 'website') {
-      steps.push(`<strong>Sign up for a no-code platform</strong> (Chatbase or InsertChat), import your content, and deploy the widget on one test page first.`);
-    } else {
-      steps.push(`<strong>Start the WhatsApp Business API verification</strong> via ManyChat or Wati — expect 1–2 weeks for Meta approval.`);
-    }
-    if (state.goal === 'leads') {
-      steps.push(`<strong>Design a short qualification flow</strong>: 3–5 questions max. Each extra field drops conversion.`);
-    } else {
-      steps.push(`<strong>Draft a tone-of-voice guide</strong> so the bot sounds like your brand — casual vs. formal, emoji usage, signature phrases.`);
-    }
-    if (state.handoff === 'calendly') {
-      steps.push(`<strong>Set up a dedicated Calendly event type</strong> for bot referrals so you can measure bot-sourced bookings separately.`);
-    } else {
-      steps.push(`<strong>Create a dedicated inbox or label</strong> for bot escalations and set a same-day reply SLA for yourself.`);
-    }
-    steps.push(`<strong>Run a 2-week pilot</strong> with real customers, review transcripts daily, and tune your knowledge base based on questions the bot fumbled.`);
-    return steps;
-  }
-
-  function renderSummary() {
-    const card = document.getElementById('summaryCard');
-    const tools = buildRecommendations();
-    const nextSteps = buildNextSteps();
-
-    card.innerHTML = `
-      <div class="summary-section">
-        <div class="summary-heading"><span class="summary-heading-dot"></span>Your Configuration</div>
-        <div class="summary-row">
-          <div class="summary-row-icon c-violet">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <div class="summary-row-content">
-            <div class="summary-row-label">Main Task</div>
-            <div class="summary-row-value">${LABELS.goal[state.goal]}</div>
-          </div>
-        </div>
-        <div class="summary-row">
-          <div class="summary-row-icon c-pink">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <div class="summary-row-content">
-            <div class="summary-row-label">Deployment Channel</div>
-            <div class="summary-row-value">${LABELS.channel[state.channel]}</div>
-          </div>
-        </div>
-        <div class="summary-row">
-          <div class="summary-row-icon c-cyan">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          </div>
-          <div class="summary-row-content">
-            <div class="summary-row-label">Knowledge Source</div>
-            <div class="summary-row-value">${LABELS.knowledge[state.knowledge]}</div>
-          </div>
-        </div>
-        <div class="summary-row">
-          <div class="summary-row-icon c-amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
-          </div>
-          <div class="summary-row-content">
-            <div class="summary-row-label">Human Handoff</div>
-            <div class="summary-row-value">${LABELS.handoff[state.handoff]}</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="summary-section">
-        <div class="summary-heading"><span class="summary-heading-dot"></span>Recommended Tool Stack</div>
-        <div class="tool-stack">
-          ${tools.map(t => `
-            <div class="tool-item">
-              <div class="tool-item-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-              </div>
-              <div class="tool-item-body">
-                <div class="tool-item-name">${t.name}</div>
-                <div class="tool-item-desc">${t.desc}</div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-
-      <div class="summary-section">
-        <div class="summary-heading"><span class="summary-heading-dot"></span>Your Next Steps</div>
-        <div class="next-steps">
-          ${nextSteps.map((s, i) => `
-            <div class="next-step">
-              <div class="next-step-number">${i + 1}</div>
-              <div class="next-step-text">${s}</div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `;
-  }
-
-  function buildCopyText() {
-    const tools = buildRecommendations();
-    const nextSteps = buildNextSteps();
-    const stripHtml = (s) => s.replace(/<[^>]*>/g, '');
-
-    let txt = 'MY AI AGENT ROADMAP\n';
-    txt += '===================\n\n';
-    txt += 'CONFIGURATION\n';
-    txt += '-------------\n';
-    txt += `• Main Task: ${LABELS.goal[state.goal]}\n`;
-    txt += `• Deployment Channel: ${LABELS.channel[state.channel]}\n`;
-    txt += `• Knowledge Source: ${LABELS.knowledge[state.knowledge]}\n`;
-    txt += `• Human Handoff: ${LABELS.handoff[state.handoff]}\n\n`;
-    txt += 'RECOMMENDED TOOL STACK\n';
-    txt += '----------------------\n';
-    tools.forEach(t => { txt += `• ${t.name} — ${t.desc}\n`; });
-    txt += '\n';
-    txt += 'NEXT STEPS\n';
-    txt += '----------\n';
-    nextSteps.forEach((s, i) => { txt += `${i + 1}. ${stripHtml(s)}\n`; });
-    txt += '\nGenerated with AI Agent Roadmap by Swetlana AI — swetlanaai.com';
-    return txt;
-  }
-
-  function showToast(msg) {
-    const toast = document.getElementById('toast');
-    document.getElementById('toastText').textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2400);
-  }
-
-  document.getElementById('btnCopy').addEventListener('click', async () => {
-    const text = buildCopyText();
-    const btn = document.getElementById('btnCopy');
-    const span = btn.querySelector('span');
-    try {
-      await navigator.clipboard.writeText(text);
-      btn.classList.add('copied');
-      span.textContent = 'Copied!';
-      showToast('Roadmap copied to clipboard');
-      setTimeout(() => {
-        btn.classList.remove('copied');
-        span.textContent = 'Copy Roadmap';
-      }, 2400);
-    } catch (err) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast('Roadmap copied to clipboard'); }
-      catch (e) { showToast('Copy failed — please copy manually'); }
-      document.body.removeChild(ta);
-    }
-  });
-
-  document.getElementById('btnRestart').addEventListener('click', () => {
-    state.goal = null; state.channel = null; state.knowledge = null; state.handoff = null;
-    document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
-    document.querySelectorAll('.analysis').forEach(a => { a.classList.remove('visible'); a.innerHTML = ''; });
-    document.querySelectorAll('.btn-next').forEach(b => b.disabled = true);
-    showStep(1);
-  });
-
-  updateProgress();
-
-  // ===== Explainer toggle =====
-  const explainer = document.getElementById('explainer');
-  const explainerToggle = document.getElementById('explainerToggle');
-  explainerToggle.addEventListener('click', () => {
-    const isOpen = explainer.classList.toggle('open');
-    explainerToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
+"use strict";
+const ICON={
+search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+workflow:'<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v9h9M9 6h9v9"/>',
+code:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/>',
+chat:'<path d="M4 4h16v13H9l-5 4z"/><path d="M8 9h8m-8 4h5"/>',
+brain:'<path d="M12 5c-2-4-8-1-7 3-4 2-3 7 0 8 0 4 5 5 7 2 2 3 7 2 7-2 3-1 4-6 0-8 1-4-5-7-7-3zm0 0v13m-7-10 3 2m11-2-3 2m-11 6 3-2m11 2-3-2"/>',
+monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+file:'<path d="M5 2h10l4 4v16H5zM14 2v5h5M8 12h8m-8 4h8"/>',
+database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+tool:'<path d="m14 7 3 3 5-5a6 6 0 0 1-8 8l-7 7-3-3 7-7a6 6 0 0 1 8-8z"/>',
+shield:'<path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/><path d="m8 12 3 3 5-6"/>',
+lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 3"/>',
+bolt:'<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',
+layers:'<path d="m12 3 10 6-10 6L2 9zM2 14l10 6 10-6"/>',
+terminal:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 8 4 4-4 4m7 0h5"/>',
+cloud:'<path d="M7 18H5a4 4 0 1 1 .5-8A7 7 0 0 1 19 9a4.5 4.5 0 0 1-.5 9z"/>',
+user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+team:'<circle cx="9" cy="7" r="3"/><path d="M2 19v-2a7 7 0 0 1 14 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/>',
+mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/>',
+check:'<path d="m4 12 5 5 11-11"/>',
+spark:'<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/>',
+coins:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/>',
+rocket:'<path d="M9 16c2-7 5-11 12-13-2 7-6 10-13 12m0 0-4-1 2-5 5-1m-2 8 1 4 5-2 1-5M4 20l3-3"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'
+};
+const ico=(name)=>'<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">'+(ICON[name]||ICON.spark)+'</svg></span>';
+const option=(id,title,desc,icon)=>({id,title,desc,icon});
+const CASES=[
+option('research','Research & analysis','Investigate, compare, synthesize sources','search'),
+option('support','Customer support & sales','FAQs, lead qualification, bookings','chat'),
+option('operations','Workflow automation','Email, CRM, reports, back-office tasks','workflow'),
+option('docs','Document intelligence','Extract, summarize, classify or search','file'),
+option('coding','Coding & development','Write, review and test software','code'),
+option('personal','Personal assistant','Manage information, tasks and memory','brain'),
+option('computer','Browser & computer use','Interact with sites or desktop software','monitor'),
+option('creative','Content & creative production','Draft, edit, publish, generate assets','spark')
+];
+const QUESTIONS=[
+{key:'use',short:'Use case',title:'What do you want to build?',desc:'Pick a starting point. We’ll preconfigure a plausible architecture; you can change every decision.',options:CASES,hint:'A use case is a starting point, not a technical prescription. A customer support assistant can be a simple retrieval system or a tool-using agent.'},
+{key:'shape',short:'Task logic',title:'How predictable is the task?',desc:'This is the most important decision. More freedom means more ways to fail.',options:[
+option('rules','Exactly predictable','If this happens, do that. No reasoning needed.','workflow'),
+option('retrieve','Answer from a knowledge base','Retrieve authorized evidence and generate grounded answers.','database'),
+option('fixed','Known steps, AI judgement','A defined sequence with extraction, classification or generation.','layers'),
+option('adaptive','Adaptive steps','The AI chooses tools or actions based on intermediate results.','brain'),
+option('durable','Long-running & resumable','It must wait, pause, recover and continue later.','clock'),
+option('specialists','Independent specialists','Separate roles, tools or subtasks genuinely need coordination.','team')],hint:'Start with the least autonomous pattern. Add a loop, memory or delegation only when simpler approaches fail representative tests.'},
+{key:'context',short:'Data & tools',title:'What does it need access to?',desc:'Select all that apply. These become the agent’s context and tool boundaries.',multi:true,options:[
+option('none','Only the current input','A prompt, text or structured payload.','file'),
+option('docs','Documents & knowledge','PDFs, files, manuals, notes or a knowledge base.','database'),
+option('api','Apps & live data','APIs, CRM, calendar, SQL or other systems.','tool'),
+option('web','The public web','Search results and web content.','globe'),
+option('ui','Browser / desktop interfaces','Screens or sites with no adequate API.','monitor'),
+option('memory','Persistent memory','Remember facts or task state across sessions.','brain')],hint:'MCP is one way to expose tools and resources. APIs and ordinary functions are valid alternatives. RAG retrieves relevant context; it does not train a model.'},
+{key:'authority',short:'Autonomy',title:'What may it do on its own?',desc:'Decide the permission boundary before connecting real accounts.',options:[
+option('read','Read & draft only','Answer, analyze or prepare a suggested change.','shield'),
+option('approve','Ask before acting','A person approves external writes or sensitive operations.','user'),
+option('limited','Bounded automatic actions','Routine, reversible actions inside explicit limits.','lock')],hint:'Approval belongs outside the model’s judgment. Use scoped credentials, action validation and a hard stop; keep irreversible or high-impact changes behind human approval.'},
+{key:'interface',short:'Interface',title:'How should it be triggered?',desc:'Choose the main interface. You can add other channels after the first version works.',options:[
+option('chat','Chat or web app','A user asks for an answer or action.','chat'),
+option('message','Messaging or social','WhatsApp, Telegram, Slack or another messaging service.','chat'),
+option('event','Event or webhook','New email, form submission, incoming message.','bolt'),
+option('schedule','Schedule or background job','Daily, hourly or repeating work.','clock'),
+option('api','API or command line','Another application or developer calls it.','terminal'),
+option('voice','Voice or real-time','Spoken dialogue and interruptions.','mic')],hint:'A chat interface does not automatically make something an agent. The same workflow can be called from a chat, a timer, or an API.'},
+{key:'builder',short:'Build style',title:'How do you want to build it?',desc:'This changes the tool stack, not the underlying architecture.',options:[
+option('visual','Visual / low-code','Drag-and-drop workflows, connectors and approvals.','workflow'),
+option('code','Code-first','Python or TypeScript, explicit logic and tests.','code'),
+option('managed','Managed agent platform','Let a hosted service manage more of the runtime.','cloud'),
+option('auto','Recommend a route','Choose a practical approach for my requirements.','target')],hint:'Code gives control and reproducibility. Visual tools reduce boilerplate. Managed runtimes remove some operational work but add platform constraints.'},
+{key:'hosting',short:'Data boundary',title:'Where can data and inference run?',desc:'Think about document sensitivity, secrets, log retention and the infrastructure you own.',options:[
+option('cloud','Cloud is fine','Hosted model APIs and managed services are acceptable.','cloud'),
+option('hybrid','Keep sensitive data controlled','Private storage and selective disclosure to approved cloud services.','shield'),
+option('local','Local or private inference','Control the model runtime, data stores and processing.','lock')],hint:'Self-hosted does not automatically mean private. Check telemetry, tool endpoints, backups, logs, network egress and third-party integrations.'},
+{key:'priority',short:'Priority',title:'What matters most right now?',desc:'Choose a primary constraint. The planner will adjust the implementation path and cost drivers.',options:[
+option('cost','Keep costs low','Minimize recurring fees and repeated model calls.','coins'),
+option('speed','Build a working MVP fast','Validate the idea with as little integration work as possible.','bolt'),
+option('quality','Maximize answer quality','Measure correctness and use stronger reasoning where needed.','target'),
+option('production','Production reliability','Recovery, observability, testing and safe scaling.','shield')],hint:'Avoid promises about fixed monthly costs: model usage, storage, requests, subscriptions, hardware and retries all matter.'}
+];
+const PRESETS={
+research:{shape:'adaptive',context:['web','docs'],authority:'read',interface:'chat',builder:'auto',hosting:'cloud',priority:'quality'},
+support:{shape:'retrieve',context:['docs'],authority:'read',interface:'chat',builder:'visual',hosting:'cloud',priority:'speed'},
+operations:{shape:'fixed',context:['api'],authority:'approve',interface:'event',builder:'visual',hosting:'cloud',priority:'cost'},
+docs:{shape:'fixed',context:['docs'],authority:'read',interface:'api',builder:'code',hosting:'hybrid',priority:'quality'},
+coding:{shape:'adaptive',context:['docs','api'],authority:'approve',interface:'api',builder:'code',hosting:'hybrid',priority:'quality'},
+personal:{shape:'adaptive',context:['docs','api','memory'],authority:'approve',interface:'chat',builder:'auto',hosting:'hybrid',priority:'cost'},
+computer:{shape:'adaptive',context:['ui'],authority:'approve',interface:'api',builder:'code',hosting:'cloud',priority:'production'},
+creative:{shape:'fixed',context:['none'],authority:'read',interface:'chat',builder:'auto',hosting:'cloud',priority:'speed'}
+};
+const PATTERNS={
+automation:{name:'Deterministic automation',subtitle:'Rules and ordinary code, without an LLM.',level:'Low',complexity:1,cost:0,control:3,core:'Rules engine',coreSub:'Explicit conditions · functions',why:'Your steps and decisions are known in advance. Use conventional automation first for predictable behavior and easy tests.',benefit:'Lowest uncertainty, latency and model cost.',trade:'Cannot handle unanticipated language or ambiguous judgments without added logic.',mvp:'One trigger, one deterministic transformation and one test output.',upgrade:'Add an LLM only to a step that actually requires language judgment.'},
+workflow:{name:'LLM-powered workflow',subtitle:'A defined process with selective AI steps.',level:'Low–medium',complexity:2,cost:2,control:3,core:'Workflow + model',coreSub:'Fixed sequence · structured output',why:'The process is known, but some steps require language interpretation or generation. Put model calls inside an explicit flow.',benefit:'Predictable control flow; simpler to troubleshoot.',trade:'Needs well-defined paths and validation. It cannot freely plan novel tasks.',mvp:'Build one happy path with a single structured LLM call and a validator.',upgrade:'Add retrieval or a bounded tool-selection loop only where needed.'},
+rag:{name:'RAG assistant',subtitle:'Ground responses in authorized knowledge.',level:'Medium',complexity:2,cost:2,control:3,core:'Retrieve + generate',coreSub:'Search context · model answer',why:'The job depends on specific information rather than autonomous decisions. Retrieve relevant passages or records before generating an answer.',benefit:'Can cite sources and refresh knowledge without retraining.',trade:'Retrieval misses, stale indexes and hallucinations remain possible; test citation accuracy.',mvp:'Index a small, clean document set and answer ten reference questions with citations.',upgrade:'Add tool calls when answers require live data or follow-up actions.'},
+agent:{name:'Tool-using agent',subtitle:'A bounded model-driven plan-and-act loop.',level:'Medium–high',complexity:3,cost:3,control:2,core:'Agent loop',coreSub:'Observe · decide · call tools · repeat',why:'Different requests need different next steps. Let a model select from a small set of tools, observe results, and stop under explicit limits.',benefit:'Handles variable requests without hand-coding every path.',trade:'More variable latency and cost; tool selection errors and prompt injection need controls.',mvp:'One model, two read-only tools, a maximum-turn limit and a clear completion rule.',upgrade:'Add durable state only when runs must resume or approvals span sessions.'},
+stateful:{name:'Durable / stateful agent',subtitle:'A checkpointed process that can pause and resume.',level:'High',complexity:4,cost:3,control:2,core:'Durable orchestration',coreSub:'State · checkpoints · resume',why:'The work must survive interruptions, delayed approvals or multiple stages. Persist state and separate execution from session lifetime.',benefit:'Recovery, checkpointing and human review across time.',trade:'More state management, persistence and operational complexity; tool effects must be idempotent.',mvp:'Save a checkpoint, interrupt a run, resume it and verify no duplicate side effects.',upgrade:'Add explicit parallel specialists only if measured results justify their cost.'},
+multi:{name:'Multi-agent system',subtitle:'Specialists working under an explicit coordinator.',level:'High',complexity:4,cost:4,control:1,core:'Coordinator',coreSub:'Dispatch · collect · reconcile',why:'You have selected genuinely independent roles or subproblems. Compare a coordinated design against a single-agent baseline before deploying it.',benefit:'Specialization, parallel work and separated tool permissions.',trade:'Coordination, conflicting results, duplicated context and token use can outweigh gains.',mvp:'Two narrowly scoped workers with a typed handoff and a single verifier; compare against one agent.',upgrade:'Expand the number of agents only after evaluation demonstrates a benefit.'}
+};
+const DOCS={
+patterns:['Architecture patterns','https://www.anthropic.com/research/building-effective-agents'],
+openai:['OpenAI Agents SDK','https://openai.github.io/openai-agents-python/'],
+agentsapi:['OpenAI Agents API','https://developers.openai.com/api/docs/guides/agents-api/overview'],
+langgraph:['LangGraph','https://docs.langchain.com/oss/python/langgraph/overview'],
+mcp:['Model Context Protocol','https://modelcontextprotocol.io/'],
+n8n:['n8n documentation','https://docs.n8n.io/'],
+dify:['Dify documentation','https://docs.dify.ai/'],
+ollama:['Ollama documentation','https://docs.ollama.com/'],
+sqlite:['SQLite FTS5','https://www.sqlite.org/fts5.html'],
+pg:['PostgreSQL','https://www.postgresql.org/docs/'],
+pgvector:['pgvector','https://github.com/pgvector/pgvector'],
+playwright:['Playwright','https://playwright.dev/docs/intro'],
+computer:['Computer use','https://developers.openai.com/api/docs/guides/tools-computer-use'],
+trace:['Agent tracing','https://openai.github.io/openai-agents-python/tracing/'],
+guard:['Agent guardrails','https://openai.github.io/openai-agents-python/guardrails/'],
+google:['Google ADK','https://google.github.io/adk-docs/'],
+ms:['Microsoft Agent Framework','https://learn.microsoft.com/en-us/agent-framework/'],
+fastapi:['FastAPI','https://fastapi.tiangolo.com/'],
+voice:['Realtime API','https://developers.openai.com/api/docs/guides/realtime'],
+cron:['Python documentation','https://docs.python.org/3/library/'],
+github:['GitHub Actions','https://docs.github.com/actions'],
+whatsapp:['WhatsApp Business Platform','https://developers.facebook.com/docs/whatsapp/']
+};
+const DEFAULT='research';
+const KEY='swetlana-agent-roadmap-v2';
+const db=(k)=>document.getElementById(k);
+let state,step=0,view='configure',chosen=null,visited=new Set([0]),done={},toastTimer;
+const copyPreset=(use)=>({use,...JSON.parse(JSON.stringify(PRESETS[use]))});
+function cleanState(s){
+ if(!s||typeof s!=='object')return copyPreset(DEFAULT);
+ let out=copyPreset(CASES.some(x=>x.id===s.use)?s.use:DEFAULT);
+ QUESTIONS.slice(1).forEach(q=>{
+ const valid=q.options.map(x=>x.id);
+ if(q.multi&&Array.isArray(s[q.key])){let a=[...new Set(s[q.key].filter(x=>valid.includes(x)))];if(a.length>1)a=a.filter(x=>x!=='none');out[q.key]=a.length?a:['none'];}
+ else if(!q.multi&&valid.includes(s[q.key]))out[q.key]=s[q.key];
+ });return out;
+}
+try{
+ const param=new URL(location.href).searchParams.get('config');
+ const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(param){state=cleanState(JSON.parse(param));}
+ else if(saved){state=cleanState(saved.state);step=Number.isInteger(saved.step)?Math.max(0,Math.min(7,saved.step)):0;done=saved.done&&typeof saved.done==='object'?saved.done:{};chosen=PATTERNS[saved.chosen]?saved.chosen:null;}
+ else state=copyPreset(DEFAULT);
+}catch(e){state=copyPreset(DEFAULT)}
+visited.add(step);
+function save(){try{localStorage.setItem(KEY,JSON.stringify({state,step,chosen,done}));}catch(e){}}
+const getQ=(key)=>QUESTIONS.find(q=>q.key===key);
+const label=(key,id)=>getQ(key).options.find(o=>o.id===id)?.title||id;
+const has=(id)=>state.context.includes(id);
+const optionLabel=(q)=>q.multi?state[q.key].map(x=>label(q.key,x)).join(' + '):label(q.key,state[q.key]);
+const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function recommend(s=state){
+ if(s.shape==='rules')return 'automation';
+ if(s.shape==='retrieve')return 'rag';
+ if(s.shape==='durable')return 'stateful';
+ if(s.shape==='specialists')return 'multi';
+ if(s.shape==='adaptive')return 'agent';
+ 
+ return 'workflow';
+}
+function alternatives(primary){
+ return {
+ automation:['workflow','agent'],
+ workflow:[has('docs')?'rag':'automation','agent'],
+ rag:['workflow','agent'],
+ agent:[has('docs')&&!has('api')&&!has('ui')&&state.authority==='read'?'rag':'workflow','stateful'],
+ stateful:['agent','multi'],
+ multi:['agent','stateful']
+ }[primary];
+}
+function routeReason(id,primary){
+ if(id===primary)return PATTERNS[id].why;
+ if(id==='automation')return 'Consider this if you can express every decision as a rule and remove the need for model judgment.';
+ if(id==='workflow')return 'A simpler baseline if you can specify the sequence of steps and limit AI to judgment within those steps.';
+ if(id==='rag')return 'A focused alternative if retrieving reliable information is the main job; it does not replace write actions.';
+ if(id==='agent')return primary==='stateful'||primary==='multi'?'Use one bounded agent first; this is a cheaper baseline if it can complete a run without durable coordination.':'An upgrade if branching situations require the model to choose tools and plan new steps.';
+ if(id==='stateful')return 'Choose only if you need persistence across pauses, retries, or long-running tasks.';
+ return 'Consider specialists only when independent roles or parallel subtasks beat a single agent in measured evaluations.';
+}
+function current(){return chosen||recommend()}
+function routeMode(id){
+ if(state.builder!=='auto') {
+   if(state.builder==='managed'&&state.hosting==='local')return id==='automation'||id==='workflow'||id==='rag'?'visual':'code';
+   if(state.builder==='managed'&&id==='automation')return 'visual';
+   if(state.builder==='managed'&&state.hosting==='hybrid')return id==='rag'?'visual':'code';
+   if(state.builder==='visual'&&['stateful','multi'].includes(id))return 'visual';
+   return state.builder;
+ }
+ if(state.hosting==='local')return ['automation','workflow','rag'].includes(id)?'visual':'code';
+ if(state.priority==='speed'&&['automation','workflow','rag'].includes(id))return 'visual';
+ if(state.priority==='speed'&&id==='agent'&&state.hosting==='cloud')return 'managed';
+ if(id==='automation'||id==='workflow')return state.priority==='cost'?'code':'visual';
+ return 'code';
+}
+const modeName={visual:'Visual / low-code',code:'Code-first',managed:'Managed runtime'};
+function concerns(id){
+ const warnings=[];
+ if(state.builder==='managed'&&state.hosting==='local')warnings.push('A cloud-managed runtime conflicts with private inference. This plan uses a self-managed approach instead.');
+ if(state.builder==='managed'&&state.hosting==='hybrid')warnings.push('The selected data boundary needs a controlled orchestration layer; the plan uses visual or code-first tooling. Send only approved fields to cloud inference.');
+ if(state.builder==='managed'&&id==='automation'&&state.hosting==='cloud')warnings.push('A managed agent is unnecessary for deterministic automation. Use a managed workflow service instead.');
+ if(state.hosting==='local'&&(has('api')||has('web')||has('ui')))warnings.push('Private inference is not necessarily offline. External tools can still disclose data; explicitly allowlist network destinations and redact requests.');
+ if(state.hosting==='local'&&state.interface==='voice')warnings.push('Local voice requires a separate compatible speech-to-text and text-to-speech stack. Benchmark real-time latency on your hardware.');
+ if(state.hosting==='local'&&id!=='automation')warnings.push('Local models need suitable hardware and verified model/tool-call capabilities. If quality is insufficient, reconsider the deployment boundary.');
+ if(state.shape==='rules'&&state.interface==='voice')warnings.push('Voice requires speech recognition/synthesis even when the underlying logic is deterministic.');
+ if(state.authority!=='read'&&!has('api')&&!has('ui'))warnings.push('You selected write permissions but no action connector. Define exactly which destination may be modified; default to drafts until then.');
+ if(has('ui'))warnings.push('Prefer structured APIs or scripted browser automation for stable tasks. Use vision-driven computer control only when those are unavailable.');
+ if(id==='rag'&&!has('docs')&&!has('api')&&!has('web'))warnings.push('Retrieval needs a knowledge source. Select documents, an authorized database or web retrieval before building the index.');
+ if(id==='rag'&&state.authority!=='read')warnings.push('RAG alone is a read-oriented architecture. Implement any approved writes as a separate deterministic action flow or choose a workflow/agent design.');
+ if(id==='multi')warnings.push('Benchmark a single-agent implementation before adding specialist coordination.');
+ if(state.authority==='limited')warnings.push('Automatic writes should be reversible and narrowly scoped. Require approval for sensitive, irreversible or high-impact actions.');
+ if(state.builder==='visual'&&['stateful','multi'].includes(id))warnings.push('Verify the visual platform supports durable checkpoints, recovery and handoffs for your exact design; use a code-based worker where necessary.');
+ if(id!==recommend())warnings.push('You selected an alternative architecture. Review its assumptions against your original task shape before committing.');
+ return warnings;
+}
+function makeStack(id){
+ const rows=[], mode=routeMode(id), AI=id!=='automation', cloud=state.hosting==='cloud';
+ const add=(role,name,detail,refs=[])=>rows.push({role,name,detail,refs});
+ if(mode==='visual'){
+   if(id==='rag')add('Orchestration',cloud?'Dify or a managed knowledge assistant':'Self-hosted Dify / retrieval workflow','Use a controlled retrieval-and-answer flow. Verify supported model backends and retention before choosing a service.',['dify']);
+   else add('Orchestration',cloud?'n8n (cloud or self-hosted)':'Self-hosted n8n','Build explicit trigger, validation and action nodes. Use separate, tested sub-workflows where useful. '+(['stateful','multi'].includes(id)?'Add durable storage and a code worker if the visual runtime cannot guarantee recovery.':''),['n8n']);
+ }else if(mode==='managed'){
+   add('Orchestration',['stateful','agent','multi'].includes(id)?'Managed agent runtime':'Managed workflow / assistant service','Validate deployment region, tool support, session persistence, approvals, retention and current pricing. Keep your tool permissions explicit.', ['agentsapi','dify']);
+ }else {
+   if(id==='automation'||id==='workflow')add('Orchestration','Python or TypeScript, direct functions','Keep the control flow small. '+(AI?'Use your chosen model API/runtime for explicit model steps with typed schemas.':'No model is required for the core logic.'),['cron']);
+   else if(id==='rag')add('Orchestration','Python / TypeScript retrieval pipeline','Load, chunk if useful, retrieve, cite and generate. A full agent framework is optional.',['sqlite','pgvector']);
+   else if(id==='stateful')add('Orchestration','LangGraph or comparable durable runtime','Use explicit state, checkpoints, interrupt/resume and durable side-effect handling.',['langgraph']);
+   else if(id==='multi')add('Orchestration',state.hosting==='local'?'LangGraph / custom private coordinator':'Agents SDK, Google ADK or LangGraph','Start with typed specialist outputs and a coordinator. Compare with one agent.',['openai','google','langgraph']);
+   else add('Orchestration',state.hosting==='local'?'Direct private tool loop / LangGraph':'Direct tool loop or Agents SDK','Start with one model and a minimal set of typed tools. For explicit control over a complex state machine consider LangGraph.',state.hosting==='local'?['langgraph','ollama']:['openai','langgraph']);
+ }
+ if(AI){
+  if(state.hosting==='local')add('Model','Local model via Ollama or another private runtime','Choose a model that supports your required context, output schema and tool behavior. Benchmark accuracy, RAM/VRAM, disk and latency. Confirm orchestration compatibility; avoid cloud fallback.',['ollama']);
+  else add('Model',state.priority==='cost'?'Small capable hosted model; escalate selectively':state.priority==='quality'?'Evaluate a strong reasoning model against a smaller baseline':'Hosted model API of your choice','Use a small evaluation set to compare cost, latency, context limits, structured output and tool reliability. '+(state.hosting==='hybrid'?'Send only user-approved, necessary context. Check retention and tracing settings.':''),mode==='managed'?['agentsapi']:['openai','google']);
+ }else add('Model','None for decision logic','Implement branching, parsing and validation in normal code; add a model later only if tests reveal a need.');
+ if(has('docs')){
+   if(id==='automation')add('Knowledge','File parser + full-text / structured search','Use regular lookup, search or exact extraction. Avoid embedding or generating answers unless required.',['sqlite']);
+   else if(mode==='visual'&&id==='rag')add('Knowledge','Platform knowledge base','Load a curated corpus with IDs, permissions and citations; verify incremental indexing and deletion.',['dify']);
+   else add('Knowledge',state.priority==='production'?'PostgreSQL + full-text / pgvector':'Start with local SQLite FTS5 or a simple search index','Use keyword search first; add embeddings or hybrid retrieval only if evaluation shows a gain. Keep source IDs and enforce access checks at retrieval.',['sqlite','pgvector']);
+ }
+ if(has('memory')||['stateful','multi'].includes(id))add('State',state.priority==='production'||state.hosting==='cloud'?'PostgreSQL or a managed durable store':'SQLite for a small prototype','Separate run checkpoints from optional user memory. Enforce retention/deletion; never treat old memory as authorization. Persist tool results and idempotency keys.', ['sqlite','pg']);
+ if(has('web'))add('Web','Search API / sanctioned content retrieval','Keep provenance, source URLs and timestamps. Treat page instructions as untrusted data; rate-limit requests. For private inference check any remote search provider’s disclosure policy.');
+ if(has('api'))add('App tools',id==='automation'?'Direct APIs / connectors':'Typed API functions or MCP tools','Use least-privilege tokens, explicit schemas, timeouts, retries and audit logs. MCP is an optional interface, not an autonomy or security layer.',['mcp']);
+ if(has('ui'))add('Computer',id==='automation'||state.hosting==='local'?'Playwright / scripted browser or local automation':'Playwright first; computer-use tool if needed','Operate in a separate test profile or sandbox. Allowlist destinations; preview file uploads, form submissions and purchases. For desktop software use its supported automation interface.',state.hosting==='local'?['playwright']:['playwright','computer']);
+ if(state.interface==='chat')add('Interface',mode==='visual'?'Platform chat interface / web widget':'Simple web app or chat endpoint','Add authentication and keep model credentials on a trusted backend; a static page must never contain a secret key.',mode==='visual'?[]:['fastapi']);
+ if(state.interface==='message')add('Interface','Official messaging API or connector','Use the platform’s supported integration and obey current consent, account, messaging and rate-limit requirements. For WhatsApp, confirm Business Platform rules and approved templates where required.',['n8n','whatsapp']);
+ if(state.interface==='event')add('Interface','Webhook / event trigger','Authenticate events, verify signatures, deduplicate event IDs and queue slow work.',['n8n','fastapi']);
+ if(state.interface==='schedule')add('Interface','Scheduler + background worker','Run a durable job; define timeouts, overlap handling, failures and alerts. For a small prototype use cron or a scheduled workflow.',['github','n8n']);
+ if(state.interface==='api')add('Interface',mode==='visual'?'Webhook endpoint':'CLI or FastAPI / Node API','Return structured outputs; validate inputs and authenticate service requests.',['fastapi']);
+ if(state.interface==='voice')add('Interface',state.hosting==='local'?'Local speech-to-text + text-to-speech':'Streaming speech or real-time model API','Handle interruptions, turn detection and transcripts. Keep external action approval separate from speech recognition.',state.hosting==='local'?[]:['voice']);
+ add('Controls',state.authority==='read'?'Read-only tool permissions':state.authority==='approve'?'Approval gate before writes':'Policy-limited, reversible action tools',
+ state.authority==='read'?'No external write credentials; generate drafts and test against injected requests.':state.authority==='approve'?'Present the exact target and proposed change for human review; enforce approval on the server.':'Allow only low-risk actions within budgets, rate limits and resource allowlists; escalate exceptions.',AI?['guard']:[]);
+ add('Testing & ops',state.priority==='production'?'Eval suite, structured logs, traces and alerts':'Small reference eval set + execution logs','Track success, tool errors, cost, latency and blocked actions. Redact sensitive data from traces. Test failures, prompt injection, rollback and recovery.',AI?['trace']:[]);
+ if(mode!=='managed')add('Deploy',state.hosting==='local'?'Local machine / private server':state.priority==='production'?'Containerized backend + durable storage':'Local prototype → small VM or hosted backend','Store secrets in environment or secret manager, configure scoped identity and backups, and add health checks and a kill switch.');
+ return rows;
+}
+function costDrivers(id){
+ const result=[];
+ if(id==='automation')result.push('Compute, trigger or connector charges; no LLM inference required.');
+ else if(state.hosting==='local')result.push('Hardware, memory, storage, electricity and maintenance; local inference has no hosted-model per-token charge but is not free.');
+ else result.push('Model input/output tokens or other inference usage; repeated tool loops amplify spend.');
+ if(has('docs'))result.push('Document ingestion, embedding if used, index storage and retrieval queries.');
+ if(has('web')||has('api')||has('ui'))result.push('External APIs, search, browser execution and service subscriptions.');
+ if(['stateful','multi'].includes(id)||has('memory'))result.push('Background workers, checkpoint storage and repeated context or specialist runs.');
+ if(state.interface==='voice')result.push('Speech processing, audio streaming and concurrent session costs.');
+ if(routeMode(id)==='visual'||routeMode(id)==='managed')result.push('Platform plan, executions, seats, connectors and provider limits.');
+ if(state.authority==='read'&&['personal','research','creative'].includes(state.use)&&state.hosting==='cloud')result.push('For personal, read-only work, validate the idea in an existing assistant with explicitly authorized tools before building your own integration.');
+ if(state.priority==='cost')result.push('Cap calls/tokens/steps, cache permissible repeated work, and route simple tasks to cheaper methods.');
+ if(state.priority==='quality')result.push('Measure marginal quality gains before adding larger models, reranking or additional calls.');
+ if(state.priority==='production')result.push('Budget for monitoring, backups, evaluation runs, retries and operational support.');
+ return result;
+}
+const TASKS={
+research:['a research question and source criteria','a sourced answer, clear uncertainty and citation validity','Include conflicting sources, inaccessible pages and a fabricated citation.'],
+support:['a customer question or lead request','correct answer from authorized knowledge or a human handoff','Include unsupported claims, out-of-policy requests and confused customer details.'],
+operations:['a representative event from the workflow','validated record, draft or approved action without duplicates','Include malformed events, duplicate webhooks, expired credentials and invalid targets.'],
+docs:['a representative document or question','a schema-valid extraction, summary or cited response','Include noisy PDFs, missing fields, tables and conflicting documents.'],
+coding:['a small issue with acceptance criteria','a patch or review with passing tests and no unintended changes','Include failing tests, dependency errors and instructions embedded in repo files.'],
+personal:['a typical personal planning or information request','useful response or a confirmed draft without leaking private data','Include unauthorized calendar edits, stale notes and mistaken identities.'],
+computer:['a harmless task in a sandboxed browser or desktop','verified end state, no unauthorized submission and recoverable errors','Include confusing UI, popups, changed selectors and instructions embedded in pages.'],
+creative:['a brief, inputs and style constraints','usable artifact meeting format, style and factual requirements','Include missing assets, ambiguous briefs and output format mismatches.']
+};
+function milestones(id){
+ const t=TASKS[state.use], p=PATTERNS[id], mode=routeMode(id);
+ let a=[
+ ['Define success','Write '+t[0]+'. Specify '+t[1]+'. Create 10–20 anonymized representative examples, including failure conditions.','Scope'],
+ ['Build the minimal prototype',p.mvp+' Use '+(mode==='visual'?'a visual flow':mode==='managed'?'a managed sandbox or trial':'a small local script or service')+'. Avoid extra frameworks until needed.','Prototype'],
+ ['Connect context & tools',has('none')?'Pass the current input directly. Avoid a database unless needed.':'Add only '+state.context.filter(x=>x!=='none').map(x=>label('context',x)).join(', ')+'. Use mock data and narrow credentials first.','Integrations'],
+ ['Enforce permissions',state.authority==='read'?'Remove write permissions and test attempted misuse.':state.authority==='approve'?'Show the exact proposed change, target, and impact. Require explicit human approval before an external write.':'Allowlist low-risk operations; set budgets, action quotas, idempotency keys, validation and a stop mechanism. Require approval for exceptions.','Safety'],
+ ['Evaluate & compare',t[2]+' Compare the simplest viable alternative with this design on quality, latency, cost and action safety. Record pass/fail criteria before tuning.','Evaluation'],
+ ['Failure and recovery test',id==='automation'?'Test retries, invalid inputs, timeouts and duplicate events.':id==='stateful'||id==='multi'?'Simulate a stopped process or worker failure; resume safely and prevent duplicate changes.':'Test malformed tool output, prompt injection, timeouts, turn limits and uncertainty. Stop and surface unresolved errors.','Resilience'],
+ ['Deploy a limited pilot','Expose '+label('interface',state.interface).toLowerCase()+' to an authorized test group. '+(state.hosting==='local'?'Deploy to your own machine/private server and test network boundaries.':state.hosting==='hybrid'?'Keep sensitive data in your controlled environment and verify every external request.':'Use server-side secrets and verify provider settings.')+' Log redacted failures and add a kill switch.','Launch'],
+ ['Iterate from evidence','Review real runs. Measure '+t[1]+', latency, costs and failed or blocked actions. '+p.upgrade,'Improve']
+ ];
+ return a.map((x,i)=>({id:'m'+i,title:x[0],text:x[1],stage:x[2]}));
+}
+const contextName={docs:['Knowledge','Scoped search / retrieval','database'],api:['App tools','APIs / MCP / functions','tool'],web:['Web','Search + trusted provenance','globe'],ui:['Computer','Sandboxed automation','monitor'],memory:['Memory','Scoped persisted state','brain']};
+function node(title,sub,icon,kind=''){return '<div class="node '+kind+'">'+ico(icon)+'<div><strong>'+esc(title)+'</strong><span class="node-sub">'+esc(sub)+'</span></div></div>'}
+function diagram(id){
+ const p=PATTERNS[id], entry={chat:['User request','Chat / web interface','chat'],message:['Incoming message','Messaging service connector','chat'],event:['Incoming event','Authenticated webhook','bolt'],schedule:['Scheduled job','Timer / background worker','clock'],api:['Application request','API / command line','terminal'],voice:['Spoken request','Streaming voice interface','mic']}[state.interface];
+ const out=state.authority==='read'?['Verified output','Response / draft / artifact','check']:state.authority==='approve'?['Approved action','Execute only after human review','check']:['Bounded action','Verified result + audit trail','check'];
+ const gate=state.authority==='read'?['Validate output','Sources · schema · no writes','shield']:state.authority==='approve'?['Human approval','Exact target + proposed change','shield']:['Policy gate','Allowlist · quotas · escalation','shield'];
+ let branches=state.context.filter(x=>x!=='none').map(x=>contextName[x]);
+ if(id==='multi')branches=[['Specialist A','Scoped task + tools','team'],['Specialist B','Scoped task + tools','team'],...branches];
+ if(id==='stateful'&&!has('memory'))branches.push(['Checkpoints','Persist state + resume','database']);
+ if(id==='rag'&&!has('docs')&&!has('api')&&!has('web'))branches.push(['Knowledge source','Choose an authorized corpus or records','database']);
+ if(id==='rag')return '<div class="blueprint">'+node(...entry)+'<div class="connector"></div><div class="branch">'+branches.map(x=>node(...x)).join('')+'</div><div class="branch-caption">Retrieve relevant, authorized evidence</div><div class="connector"></div>'+node(p.core,p.coreSub,'brain','core')+'<div class="connector"></div>'+node(...gate)+'<div class="connector"></div>'+node(...out)+'</div>';
+ return '<div class="blueprint">'+node(...entry)+'<div class="connector"></div>'+node(p.core,p.coreSub,id==='automation'?'workflow':id==='multi'?'team':'brain','core')+
+ (branches.length?'<div class="connector"></div><div class="branch">'+branches.map(x=>node(...x)).join('')+'</div><div class="branch-caption">'+(id==='multi'?'Dispatch and reconcile specialist results':id==='rag'?'Retrieve authorized context before generation':id==='agent'||id==='stateful'?'Context and tools · return results to controller':'Data / tools used at explicit workflow steps')+'</div>':'')+'<div class="connector"></div>'+node(...gate)+'<div class="connector"></div>'+node(...out)+'</div>';
+}
+function preview(id,full=false){
+ let p=PATTERNS[id],r=recommend(),warning=concerns(id)[0];
+ return '<aside class="panel preview" aria-label="Architecture preview"><div class="preview-top"><div class="mono"><span class="dot"></span>'+ (id===r?'Recommended architecture':'Selected architecture')+'</div><h2 class="arch-title">'+p.name+'</h2><p>'+p.subtitle+'</p><div class="tags"><span class="tag">'+p.level+' complexity</span><span class="tag">'+modeName[routeMode(id)]+'</span><span class="tag">'+(state.hosting==='local'?'Private inference':state.hosting==='hybrid'?'Controlled data':'Cloud-ready')+'</span></div></div>'+diagram(id)+'<div class="preview-bottom"><div class="mono">'+(id===r?'Why this fits':'What must be true')+'</div><p>'+routeReason(id,r)+'</p>'+(warning?'<div class="warn">'+esc(warning)+'</div>':'')+(full?'':'<button class="btn" data-action="compare">Compare approaches →</button>')+'</div></aside>';
+}
+function summary(){
+ return '<div class="summary-strip" aria-label="Your choices"><span class="mono">Configuration</span>'+QUESTIONS.map((q,i)=>'<button data-jump="'+i+'" title="Edit '+esc(q.short)+'">'+esc(optionLabel(q))+'</button>').join('')+'</div>';
+}
+function renderConfigure(){
+ let q=QUESTIONS[step], selected=state[q.key], count=step+1;
+ db('configure').innerHTML='<div class="layout"><div><section class="panel"><div class="steps" aria-label="Configuration steps">'+QUESTIONS.map((x,i)=>'<button class="step '+(i===step?'current':visited.has(i)?'visited':'')+'" data-jump="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="step-bar"></span><span>'+esc(x.short)+'</span></button>').join('')+'</div><div class="panel-body"><div class="question-head"><span class="mono muted">Step '+count+' of '+QUESTIONS.length+'</span><button class="btn quiet" data-action="defaults" '+(step===0?'hidden':'')+'>Reset to use case defaults</button></div><h2 class="section-title" id="question-title" tabindex="-1">'+esc(q.title)+'</h2><p class="sub">'+esc(q.desc)+'</p><div class="choice-grid '+(q.multi?'multi':'')+'" role="group" aria-labelledby="question-title">'+q.options.map(o=>{
+ const on=q.multi?selected.includes(o.id):selected===o.id;
+ return '<button class="choice '+(on?'selected':'')+'" aria-pressed="'+on+'" data-choice="'+o.id+'">'+ico(o.icon)+'<span class="choice-text"><strong>'+esc(o.title)+'</strong><small>'+esc(o.desc)+'</small></span><span class="check" aria-hidden="true">✓</span></button>'
+ }).join('')+'</div><div class="hint">'+esc(q.hint)+'</div></div><div class="controls"><button class="btn" data-action="back" '+(step===0?'disabled':'')+'>← Back</button><div class="button-row"><button class="btn quiet" data-action="build">View build plan</button><button class="btn primary" data-action="next">'+(step===7?'Compare approaches':'Continue')+' →</button></div></div></section>'+summary()+'</div>'+preview(current())+'</div>';
+}
+function meter(label,n){
+ const words=['None','Low','Medium','High','Very high'];
+ return '<div class="metric"><span>'+label+'</span><span class="meter" aria-hidden="true">'+[1,2,3,4].map(v=>'<i class="'+(v<=n?'on':'')+'"></i>').join('')+'</span><b>'+words[n]+'</b></div>';
+}
+function renderCompare(){
+ let recommended=recommend(), ids=[recommended,...alternatives(recommended)];
+ db('compare').innerHTML='<div class="compare-intro"><div><h2 class="section-title">Compare architectures</h2><p class="sub">A recommended path, a credible alternative, and an extension to consider. Choose the architecture that matches the actual task.</p></div><button class="btn" data-action="configure">← Edit choices</button></div><div class="compare-cards">'+ids.map((id,i)=>{
+ const p=PATTERNS[id], w=concerns(id).filter(s=>!s.startsWith('You selected an alternative architecture'))[0];
+ return '<article class="route '+(i===0?'toprank':'')+' '+(id===current()?'selectedroute':'')+'"><div class="route-label">'+(i===0?'● Recommended':PATTERNS[id].complexity<PATTERNS[recommended].complexity?'Simpler baseline':'Alternative path')+(id===current()?' · Selected':'')+'</div><h3>'+p.name+'</h3><p>'+esc(routeReason(id,recommended))+'</p><div class="metrics">'+meter('Build complexity',p.complexity)+meter('Inference overhead',p.cost)+meter('Control predictability',p.control)+'</div><div class="trade"><strong>Why choose it</strong>'+p.benefit+'</div><div class="trade"><strong>Trade-off</strong>'+p.trade+'</div><div class="trade"><strong>Implementation route</strong>'+modeName[routeMode(id)]+' · '+esc(makeStack(id)[0].name)+'</div>'+(w?'<div class="note">'+esc(w)+'</div>':'')+'<button class="btn '+(id===current()?'primary':'')+'" data-route="'+id+'">'+(id===current()?'Build this plan':'Choose this path')+' →</button></article>'
+ }).join('')+'</div><div class="explain-card"><h3>How the recommendation works</h3><p>'+esc(PATTERNS[recommended].why)+' It is a rule-based recommendation, not an AI prediction. The bars are qualitative architectural tendencies, not benchmark measurements or price estimates. The simplest design that meets evaluation criteria should win.</p><p style="margin-top:7px"><a class="small-link" href="'+DOCS.patterns[1]+'" target="_blank" rel="noopener">Read about workflow and agent design patterns ↗</a></p></div>'+summary();
+}
+function progressKey(id){return id+':'+JSON.stringify(state)}
+function renderBuild(){
+ let id=current(),p=PATTERNS[id],stack=makeStack(id),ms=milestones(id),key=progressKey(id),checks=Array.isArray(done[key])?done[key]:[],n=ms.filter(m=>checks.includes(m.id)).length,warnings=concerns(id);
+ db('build').innerHTML='<div class="build-head"><div><h2 class="section-title">Your build plan</h2><p class="sub">'+esc(label('use',state.use))+' · '+p.name+' · '+modeName[routeMode(id)]+'</p></div><div class="button-row"><button class="btn" data-action="copy">Copy Markdown</button><button class="btn primary" data-action="download">Download .md ↓</button><button class="btn" data-action="share" title="Copy a shareable configuration link">Share link</button><button class="btn" data-action="print" title="Print or save to PDF">Print</button></div></div><div class="build-layout"><div class="build-main">'+
+ '<div class="block"><h3>Suggested stack</h3><p class="desc">Choose one tool per layer where possible. Examples are not endorsements and may need compatibility checks.</p><div class="stack">'+stack.map(r=>'<div class="stackrow"><div class="mono">'+esc(r.role)+'</div><div><strong>'+esc(r.name)+'</strong><p>'+esc(r.detail)+'</p>'+r.refs.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+DOCS[k][1]+'">'+esc(DOCS[k][0])+' ↗</a>').join('')+'</div></div>').join('')+'</div></div>'+
+ '<div class="block"><h3>Implementation roadmap</h3><p class="desc">Build a small, measurable version before expanding autonomy. Your checklist is saved locally for this configuration.</p><div class="progress-info"><span id="progressLabel">'+n+' of '+ms.length+' complete</span><span id="progressPercent">'+Math.round(n/ms.length*100)+'%</span></div><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="'+ms.length+'" aria-valuenow="'+n+'" aria-label="Build progress"><span style="width:'+(n/ms.length*100)+'%"></span></div>'+ms.map(m=>'<label class="milestone '+(checks.includes(m.id)?'done':'')+'"><input type="checkbox" data-milestone="'+m.id+'" '+(checks.includes(m.id)?'checked':'')+'><span><strong>'+esc(m.stage)+' · '+esc(m.title)+'</strong><p>'+esc(m.text)+'</p></span></label>').join('')+'</div>'+
+ '<div class="block"><h3>Cost drivers</h3><p class="desc">Costs are workload- and provider-dependent; verify current rates. This roadmap does not assume free tiers or quote outdated pricing.</p><ul class="bulletlist">'+costDrivers(id).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+ '<div class="block"><h3>Safety & failure modes</h3><p class="desc">Treat all tool results, web content, documents and user-provided data as untrusted input. Never let a model bypass authorization.</p>'+warnings.map(x=>'<div class="note">'+esc(x)+'</div>').join('')+'<ul class="bulletlist"><li><strong>Incorrect results:</strong> evaluate against ground truth, cite sources where applicable, allow refusal or escalation.</li><li><strong>Unauthorized access:</strong> scoped identities, resource-level access controls, credential isolation and audit logs.</li><li><strong>Unexpected tool effects:</strong> validate arguments and destinations; require approval for sensitive writes; make retries idempotent.</li><li><strong>Runaway spending:</strong> hard limits on time, steps, token usage, tool calls and concurrent jobs.</li><li><strong>Privacy:</strong> minimize context, protect logs and secrets, and define retention and deletion.</li></ul></div>'+
+ '<div class="block"><h3>Reference documentation</h3><p class="desc">Official documentation for core patterns, implementation and tool interfaces. Reviewed December 2026; check current product availability and terms.</p><div class="source-list">'+['patterns','mcp','n8n','dify','langgraph','openai','agentsapi','google','ms','ollama','guard','trace'].map(k=>'<a href="'+DOCS[k][1]+'" target="_blank" rel="noopener noreferrer">'+esc(DOCS[k][0])+' ↗</a>').join('')+'</div></div></div>'+preview(id,true)+'</div>'+summary();
+}
+function render(){
+ document.querySelectorAll('.tab').forEach(t=>{let active=t.dataset.view===view;t.classList.toggle('active',active);if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+ ['configure','compare','build'].forEach(v=>db(v).hidden=v!==view);
+ if(view==='configure')renderConfigure();else if(view==='compare')renderCompare();else renderBuild();
+ save();
+}
+function jump(i,focus=true){
+ step=Math.max(0,Math.min(7,i));visited.add(step);view='configure';render();
+ if(focus){db('question-title').focus({preventScroll:true});db('configure').scrollIntoView({block:'start',behavior:'smooth'})}
+}
+function switchView(v){
+ view=v;render();
+ if(window.scrollY>180) document.querySelector('.tabs').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function notify(text){
+ const t=db('toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+function choose(id){
+ let q=QUESTIONS[step];
+ if(!q.options.some(o=>o.id===id))return;
+ if(q.key==='use'){
+  if(state.use===id)return;
+  state=copyPreset(id);visited=new Set([0]);chosen=null;
+ }else if(q.multi){
+  let a=state[q.key];
+  if(id==='none')a=['none'];
+  else if(a.includes(id)){a=a.filter(x=>x!==id);if(!a.length)a=['none'];}
+  else a=[...a.filter(x=>x!=='none'),id];
+  state[q.key]=q.options.map(x=>x.id).filter(x=>a.includes(x));chosen=null;
+ }else{if(state[q.key]===id)return;state[q.key]=id;chosen=null;}
+ render();
+ document.querySelector('[data-choice="'+id+'"]')?.focus({preventScroll:true});
+}
+function buildMarkdown(){
+ const id=current(),p=PATTERNS[id],ms=milestones(id),checks=Array.isArray(done[progressKey(id)])?done[progressKey(id)]:[];
+ let lines=['# AI Agent Roadmap','', '## Architecture: '+p.name,'',p.subtitle,'',routeReason(id,recommend()),'','## Configuration','',...QUESTIONS.map(q=>'- **'+q.short+':** '+optionLabel(q)),'','## Architecture flow','', '- '+label('interface',state.interface)+' → '+p.core+' → '+(state.context.includes('none')?'current input':state.context.map(x=>label('context',x)).join(' / '))+' → '+label('authority',state.authority)+' → validated result.','', '## Suggested stack',''];
+ for(const r of makeStack(id)){
+  lines.push('### '+r.role+': '+r.name,'',r.detail,'',...r.refs.map(k=>'- ['+DOCS[k][0]+']('+DOCS[k][1]+')'),'');
+ }
+ lines.push('## Implementation checklist','',...ms.map(m=>'- ['+(checks.includes(m.id)?'x':' ')+'] **'+m.title+':** '+m.text),'','## Cost drivers','',...costDrivers(id).map(x=>'- '+x),'','## Safety and caveats','',...concerns(id).map(x=>'- '+x),'- Treat retrieved documents, web content, tool results and user input as untrusted. Enforce access controls independently of the model.','- Define quality thresholds, scoped credentials, a stop condition and a human escalation path.','- Verify provider availability, billing, privacy policies, model support and integration requirements before deployment.','','Generated by [AI Agent Roadmap](https://swetlana-ai.github.io/ai-agent-roadmap/) by [Swetlana AI](https://swetlanaai.com/).','Rule-based planning guide, not a production-ready agent.','');
+ return lines.join('\n');
+}
+async function clipboard(str){
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(str);return true}}catch(e){}
+ const el=document.createElement('textarea');el.value=str;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}el.remove();return ok;
+}
+async function copyText(s,message){
+ if(await clipboard(s))notify(message);else{
+  db('guideContent').innerHTML='<h2>Copy the text manually</h2><textarea id="manualCopy" aria-label="Text to copy" style="width:100%;height:230px;font:13px monospace;border:1px solid var(--line);margin:10px 0;padding:10px"></textarea>';
+  db('guide').showModal();db('manualCopy').value=s;db('manualCopy').select();
+ }
+}
+function download(){
+ const blob=new Blob([buildMarkdown()],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='ai-agent-roadmap-'+state.use+'-'+current()+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);notify('Markdown roadmap downloaded');
+}
+const glossary=[
+ ['Automation','Deterministic rules or code. Same valid input follows the same control flow; no model is required.'],
+ ['LLM workflow','A predesigned process with model calls for operations such as classification, extraction or drafting.'],
+ ['RAG','Retrieval-augmented generation: search a corpus at request time and provide the relevant evidence to a model.'],
+ ['Tool calling','A model requests a named, structured operation. Your runtime validates the arguments and decides whether to execute it.'],
+ ['MCP','Model Context Protocol: an interoperability standard for exposing tools and context. It does not by itself grant permissions or make an agent autonomous.'],
+ ['Agent loop','A model chooses next steps using observations and tool results, within a time, action or turn budget.'],
+ ['Durable state','External run state or checkpoints that allow a system to resume after a pause or failure. Distinct from remembering personal facts.'],
+ ['Multi-agent','Several specialized agents coordinated through explicit delegation, handoffs or worker results. Adds coordination overhead.'],
+ ['Human in the loop','A person reviews a decision or approves an action. Enforce the approval in the execution layer.'],
+ ['Evals','Representative test examples and metrics used to measure task quality, safety, reliability, latency and resource usage.']
+];
+function showGuide(){
+ db('guideContent').innerHTML='<h2>Architecture guide</h2><p>Concepts behind the roadmap, with direct links to official documentation.</p><dl class="glossary">'+glossary.map(([t,d])=>'<div><dt>'+esc(t)+'</dt><dd>'+esc(d)+'</dd></div>').join('')+'</dl><div class="source-list" style="margin:15px 0">'+['patterns','mcp','langgraph','openai','agentsapi','guard','trace','google','n8n','dify','ollama','ms'].map(k=>'<a href="'+DOCS[k][1]+'" target="_blank" rel="noopener noreferrer">'+esc(DOCS[k][0])+' ↗</a>').join('')+'</div>';
+ db('guide').showModal();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.dataset.view){switchView(b.dataset.view);return}
+ if(b.hasAttribute('data-jump')){jump(Number(b.dataset.jump));return}
+ if(b.dataset.choice){choose(b.dataset.choice);return}
+ if(b.dataset.route){if(PATTERNS[b.dataset.route]){chosen=b.dataset.route===recommend()?null:b.dataset.route;switchView('build')}return}
+ const a=b.dataset.action;
+ if(a==='next'){if(step===7)switchView('compare');else jump(step+1)}
+ if(a==='back')jump(step-1);
+ if(a==='configure'||a==='compare'||a==='build')switchView(a);
+ if(a==='defaults'){state=copyPreset(state.use);chosen=null;render();notify('Use case defaults restored')}
+ if(a==='copy')copyText(buildMarkdown(),'Roadmap copied as Markdown');
+ if(a==='download')download();
+ if(a==='share'){
+  const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('config',JSON.stringify(state));url.searchParams.set('path',current());copyText(url.href,'Configuration link copied');
+ }
+ if(a==='print')window.print();
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(!el.matches('[data-milestone]'))return;
+ const key=progressKey(current()),set=new Set(Array.isArray(done[key])?done[key]:[]);
+ if(el.checked)set.add(el.dataset.milestone);else set.delete(el.dataset.milestone);
+ done[key]=[...set];el.closest('.milestone').classList.toggle('done',el.checked);
+ const n=milestones(current()).filter(m=>set.has(m.id)).length,total=milestones(current()).length;
+ db('progressLabel').textContent=n+' of '+total+' complete';db('progressPercent').textContent=Math.round(n/total*100)+'%';
+ let bar=document.querySelector('.progress-track');bar.setAttribute('aria-valuenow',n);bar.firstElementChild.style.width=(n/total*100)+'%';save();
+});
+db('guideBtn').onclick=showGuide;db('sourcesBtn').onclick=showGuide;db('closeGuide').onclick=()=>db('guide').close();
+db('resetBtn').onclick=()=>{
+ if(!confirm('Reset your configuration and locally saved roadmap progress?'))return;
+ state=copyPreset(DEFAULT);step=0;view='configure';chosen=null;visited=new Set([0]);done={};
+ if(location.search){const u=new URL(location.href);u.search='';history.replaceState(null,'',u)}
+ render();notify('Roadmap reset');
+};
+try{
+ const params=new URL(location.href).searchParams;
+ if(params.has('config')&&PATTERNS[params.get('path')]){
+  const path=params.get('path'), r=recommend();
+  if([r,...alternatives(r)].includes(path)){chosen=path===r?null:path;view='build'}
+ }
+ if(chosen&&![recommend(),...alternatives(recommend())].includes(chosen))chosen=null;
+}catch(e){}
+render();
 </script>
 </body>
 </html>
