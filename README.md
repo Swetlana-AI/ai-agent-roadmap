@@ -24,3 +24,7 @@ Download and open `index.html`. No dependencies, build step, external fonts, API
 Edit the structured `QUESTIONS`, `PRESETS`, `PATTERNS`, `DOCS` and recommendation/build functions in `index.html`. The app intentionally separates architecture from vendor examples. Official documentation references were reviewed in December 2026.
 
 MIT License.
+
+## Test
+
+Run `node tests/roadmap.test.cjs` to check the recommendation engine, path alternatives, generated stack, diagrams and exports. The test uses only Node's built-in modules.
